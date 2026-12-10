@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZeroLoss — Digital Forensics & Cybersecurity Solutions</title>
+  <meta name="description" content="ZeroLoss provides affordable digital forensics and cybersecurity services for startups and SMEs in Cambodia — deleted file recovery, corrupted file repair, malware analysis, awareness training, and DFIR."/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="zeroloss.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="nav-mark">
+        <img src="zeroloss.jpg" alt="ZeroLoss Logo">
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')"     data-page="home"     class="active">Home</a></li>
+      <li><a onclick="showPage('services')" data-page="services">Services</a></li>
+      <li><a onclick="showPage('about')"    data-page="about">About</a></li>
+      <li><a onclick="showPage('contact')"  data-page="contact">Contact</a></li>
+    </ul>
+    <button class="btn btn-gold" onclick="showPage('contact')" style="padding:.6rem 1.3rem;font-size:.8rem;">
+      Get Consultation
+    </button>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-label">// Digital Forensics &amp; DFIR</div>
+          <h1>Recover What Was<br>Lost. Investigate<br>What <em>Happened</em>.</h1>
+          <p>ZeroLoss delivers affordable digital forensics and cybersecurity for startups and SMEs — file recovery, corruption repair, malware analysis, awareness training, and incident response you can count on.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-gold"  onclick="showPage('services')">Explore Services</button>
+            <button class="btn btn-ghost" onclick="showPage('contact')">Request Consultation</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-card-grid">
+            <div class="hero-card" onclick="goService('deleted')">
+              <div class="hero-card-icon">🗂️</div>
+              <h4>Deleted File Recovery</h4>
+              <p>File system recovery &amp; data carving</p>
+            </div>
+            <div class="hero-card" onclick="goService('corrupt')">
+              <div class="hero-card-icon">🛠️</div>
+              <h4>File Corruption Repair</h4>
+              <p>Structural analysis &amp; repair</p>
+            </div>
+            <div class="hero-card" onclick="goService('malware')">
+              <div class="hero-card-icon">🦠</div>
+              <h4>Malware Analysis</h4>
+              <p>Static, dynamic &amp; sandbox analysis</p>
+            </div>
+            <div class="hero-card" onclick="goService('dfir')">
+              <div class="hero-card-icon">🛡️</div>
+              <h4>Incident Response</h4>
+              <p>DFIR, evidence &amp; reporting</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="wrap">
+      <div class="stats-inner">
+        <div class="stat-item"><span class="stat-n">5</span><span class="stat-l">Core Service Lines</span></div>
+        <div class="stat-item"><span class="stat-n">24/7</span><span class="stat-l">Incident Response</span></div>
+        <div class="stat-item"><span class="stat-n">100%</span><span class="stat-l">Chain-of-Custody</span></div>
+        <div class="stat-item"><span class="stat-n">$10+</span><span class="stat-l">Affordable Pricing</span></div>
+        <div class="stat-item"><span class="stat-n">48h</span><span class="stat-l">Report Delivery</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES OVERVIEW -->
+  <section class="sec">
+    <div class="wrap">
+      <div style="text-align:center" class="rv">
+        <div class="eyebrow center">Our Core Services</div>
+        <h2>One-Stop Digital Forensics<br>for Every Scenario</h2>
+        <p style="max-width:520px;margin:.9rem auto 0">From recovering a deleted document to investigating a full network-wide incident — ZeroLoss covers the complete digital forensics lifecycle.</p>
+      </div>
+      <div class="home-svc-grid rv">
+        <div class="home-svc-card" onclick="goService('deleted')">
+          <div class="svc-num">01 ——</div>
+          <div class="svc-icon-w">🗂️</div>
+          <h3>Deleted File Recovery</h3>
+          <p>Recover deleted files from NTFS, FAT32 and exFAT using file system recovery and file carving techniques.</p>
+          <div class="svc-arrow">Learn more →</div>
+        </div>
+        <div class="home-svc-card" onclick="goService('corrupt')">
+          <div class="svc-num">02 ——</div>
+          <div class="svc-icon-w">🛠️</div>
+          <h3>File Corruption Repair</h3>
+          <p>Restore damaged PDF and DOCX files through structural analysis and component-level repair.</p>
+          <div class="svc-arrow">Learn more →</div>
+        </div>
+        <div class="home-svc-card" onclick="goService('malware')">
+          <div class="svc-num">03 ——</div>
+          <div class="svc-icon-w">🦠</div>
+          <h3>Malware Analysis</h3>
+          <p>Static and dynamic analysis to reverse-engineer malicious code and expose attacker behavior and intent.</p>
+          <div class="svc-arrow">Learn more →</div>
+        </div>
+        <div class="home-svc-card" onclick="goService('training')">
+          <div class="svc-num">04 ——</div>
+          <div class="svc-icon-w">🎓</div>
+          <h3>Awareness Training</h3>
+          <p>Scenario-based security training to fortify your human layer against phishing and social engineering.</p>
+          <div class="svc-arrow">Learn more →</div>
+        </div>
+        <div class="home-svc-card" onclick="goService('dfir')">
+          <div class="svc-num">05 ——</div>
+          <div class="svc-icon-w">🛡️</div>
+          <h3>DFIR</h3>
+          <p>Incident triage, containment, evidence acquisition, analysis, timeline reconstruction and reporting.</p>
+          <div class="svc-arrow">Learn more →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST / TOOLS BAR -->
+  <div class="trust-bar">
+    <div class="wrap">
+      <div class="trust-inner">
+        <span class="trust-label">Powered by Industry-Standard Tools</span>
+        <div class="trust-certs">
+          <div class="cert-b">PhotoRec</div>
+          <div class="cert-b">Autopsy</div>
+          <div class="cert-b">Recuva</div>
+          <div class="cert-b">HxD</div>
+          <div class="cert-b">Sysinternals</div>
+          <div class="cert-b">VirusTotal</div>
+          <div class="cert-b">Any.Run</div>
+          <div class="cert-b">Volatility</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY ZEROLOSS -->
+  <section class="sec bg-off">
+    <div class="wrap">
+      <div class="why-grid">
+        <div class="why-vis rv">
+          <div class="why-stat-grid">
+            <div class="why-stat"><span class="why-stat-n">50%</span><span class="why-stat-l">SMEs Hit by Data Loss</span></div>
+            <div class="why-stat"><span class="why-stat-n">60%</span><span class="why-stat-l">Faced Malware Incidents</span></div>
+            <div class="why-stat"><span class="why-stat-n">60%</span><span class="why-stat-l">Never Train Staff</span></div>
+            <div class="why-stat"><span class="why-stat-n">$10+</span><span class="why-stat-l">Starting Price</span></div>
+          </div>
+        </div>
+        <div class="rv rv2">
+          <div class="eyebrow">Why ZeroLoss</div>
+          <h2>Affordable Forensics for Startups &amp; SMEs</h2>
+          <div class="dg"></div>
+          <p>Based in Phnom Penh, ZeroLoss is built for organizations that rely on technology but lack the budget or in-house expertise for enterprise-scale security. We make professional digital forensics accessible.</p>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div><h4>Affordability</h4><p>Transparent pay-as-you-go pricing starting at just $10 — quality forensics without enterprise price tags.</p></div>
+            </div>
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div><h4>Quality &amp; Consistency</h4><p>Every case follows documented, repeatable forensic methodology with verified results.</p></div>
+            </div>
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div><h4>Strict Chain of Custody</h4><p>All evidence is acquired and preserved following internationally recognized forensic protocols.</p></div>
+            </div>
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div><h4>Accountability</h4><p>Dedicated case handling with clear deliverables, recovery reports and evidence documentation.</p></div>
+            </div>
+          </div>
+          <button class="btn btn-navy" onclick="showPage('about')" style="margin-top:1.8rem">About Our Team</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="wrap rv">
+      <div class="eyebrow center" style="color:var(--gold)">Get Started</div>
+      <h2>Ready to Open Your Case?</h2>
+      <p>Whether you're responding to an active incident or building proactive defenses — our team is ready 24/7.</p>
+      <div class="cta-btns">
+        <button class="btn btn-gold"  onclick="showPage('contact')">Request Consultation</button>
+        <button class="btn btn-white" onclick="showPage('services')">View All Services</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <div class="foot-logo"><div class="foot-mark">ZL</div>Zero<span>Loss</span></div>
+          <p>Affordable digital forensics and cybersecurity for startups and SMEs in Cambodia.</p>
+        </div>
+        <div class="foot-col"><h5>Navigation</h5><ul>
+          <li><span onclick="showPage('home')">Home</span></li>
+          <li><span onclick="showPage('services')">Services</span></li>
+          <li><span onclick="showPage('about')">About Us</span></li>
+          <li><span onclick="showPage('contact')">Contact</span></li>
+        </ul></div>
+        <div class="foot-col"><h5>Services</h5><ul>
+          <li><span onclick="goService('deleted')">Deleted File Recovery</span></li>
+          <li><span onclick="goService('corrupt')">File Corruption Repair</span></li>
+          <li><span onclick="goService('malware')">Malware Analysis</span></li>
+          <li><span onclick="goService('training')">Awareness Training</span></li>
+          <li><span onclick="goService('dfir')">DFIR</span></li>
+        </ul></div>
+        <div class="foot-col"><h5>Contact</h5>
+          <div class="fci"><span class="fc-label">Email</span><span>contact@zeroloss.io</span></div>
+          <div class="fci"><span class="fc-label">Phone</span><span>+855 81 622 818</span></div>
+          <div class="fci"><span class="fc-label">Hours</span><span>24/7 Emergency Line</span></div>
+          <div class="fci"><span class="fc-label">Based</span><span>Phnom Penh, Cambodia</span></div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 ZeroLoss Digital Forensics. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page-home -->
+
+
+<!-- ══════════════════════════════════════
+     SERVICES PAGE
+══════════════════════════════════════ -->
+<div id="page-services" class="page">
+
+  <!-- PAGE HERO -->
+  <div class="ph">
+    <div class="wrap">
+      <span class="ph-label">// Our Services</span>
+      <h1>Digital Forensics<br>Built on Precision</h1>
+      <p>Five specialist service lines, each backed by rigorous methodology, evidence integrity, and clear, actionable reporting.</p>
+      <div class="breadcrumb">
+        <span class="bc-link" onclick="showPage('home')">Home</span>&nbsp;/&nbsp;<span>Services</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+
+      <!-- TABS -->
+      <div class="svc-tabs">
+        <div class="svc-tab active" data-tab="deleted" onclick="switchTab('deleted',this)">
+          <div class="tab-num">01</div><div class="tab-icon">🗂️</div>
+          <h4>Deleted File Recovery</h4><p>File system recovery &amp; carving</p>
+        </div>
+        <div class="svc-tab" data-tab="corrupt" onclick="switchTab('corrupt',this)">
+          <div class="tab-num">02</div><div class="tab-icon">🛠️</div>
+          <h4>File Corruption Repair</h4><p>Structural analysis &amp; repair</p>
+        </div>
+        <div class="svc-tab" data-tab="malware" onclick="switchTab('malware',this)">
+          <div class="tab-num">03</div><div class="tab-icon">🦠</div>
+          <h4>Malware Analysis</h4><p>Static, dynamic &amp; sandbox</p>
+        </div>
+        <div class="svc-tab" data-tab="training" onclick="switchTab('training',this)">
+          <div class="tab-num">04</div><div class="tab-icon">🎓</div>
+          <h4>Awareness Training</h4><p>Scenario-driven education</p>
+        </div>
+        <div class="svc-tab" data-tab="dfir" onclick="switchTab('dfir',this)">
+          <div class="tab-num">05</div><div class="tab-icon">🛡️</div>
+          <h4>DFIR</h4><p>Incident response &amp; forensics</p>
+        </div>
+      </div>
+
+      <!-- PANEL: DELETED FILE RECOVERY -->
+      <div id="tab-deleted" class="svc-panel active">
+        <div class="svc-detail-grid">
+          <div class="svc-body">
+            <div class="svc-badge">01 / Deleted File Recovery</div>
+            <div class="eyebrow">Data Recovery</div>
+            <h2>Recover Deleted Files From NTFS, FAT32 &amp; exFAT</h2>
+            <div class="dg"></div>
+            <p>When a file is deleted, most operating systems only remove its file reference — the actual data often remains on the storage device until it is overwritten. ZeroLoss recovers that data using both file system recovery and file carving techniques.</p>
+            <p>Simple cases are handled with file system recovery that preserves original file names and folder structure. Complex or severely damaged media is handled through raw data carving, and forensic-level cases add metadata and MFT analysis for full investigative recovery.</p>
+            <div class="cap-grid">
+              <div class="cap-item">File System Recovery</div>
+              <div class="cap-item">File Carving</div>
+              <div class="cap-item">Unallocated Space Scanning</div>
+              <div class="cap-item">Metadata &amp; MFT Analysis</div>
+              <div class="cap-item">Multi-File System Support</div>
+              <div class="cap-item">Raw Data Recovery</div>
+              <div class="cap-item">Integrity Verification</div>
+              <div class="cap-item">Chain-of-Custody</div>
+            </div>
+            <button class="btn btn-navy" onclick="showPage('contact')" style="margin-top:1.8rem">Request File Recovery</button>
+          </div>
+          <div class="svc-vis-panel">
+            <div class="svc-vis-head">
+              <div class="svc-vis-icon">🗂️</div>
+              <div><h4>Recovery Workflow</h4><span>Standard Engagement Process</span></div>
+            </div>
+            <div class="svc-vis-body">
+              <div class="pvs">
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">01</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Device Intake &amp; Analysis</h5><p>Receive the storage device and assess its file system type (NTFS, FAT32, exFAT) and condition.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">02</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Recovery Method Selection</h5><p>Simple → file system recovery; complex → file carving; forensic-level → metadata analysis.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">03</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Safe Recovery</h5><p>All recovery runs in a dedicated environment to prevent overwriting recoverable data.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">04</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Integrity Verification</h5><p>Recovered files are tested to confirm they open correctly and content is intact.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">05</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Delivery &amp; Report</h5><p>Recovered files are returned with a recovery report and chain-of-custody documentation.</p></div></div>
+              </div>
+              <div class="del-box"><h5>Deliverables</h5><ul>
+                <li>Recovered file set</li>
+                <li>Recovery rate report</li>
+                <li>Chain-of-custody documentation</li>
+                <li>Forensic acquisition certificate</li>
+                <li>Data protection recommendations</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: FILE CORRUPTION REPAIR -->
+      <div id="tab-corrupt" class="svc-panel">
+        <div class="svc-detail-grid">
+          <div class="svc-body">
+            <div class="svc-badge">02 / File Corruption Repair</div>
+            <div class="eyebrow">File Repair</div>
+            <h2>Restore Damaged PDF, DOCX &amp; Office Files</h2>
+            <div class="dg"></div>
+            <p>System crashes, power failures, incomplete transfers and storage errors can damage a file's internal structure so it no longer opens. ZeroLoss repairs corrupted files through structural analysis and component-level reconstruction.</p>
+            <p>PDF files with missing or corrupted headers are manually repaired to restore readability. DOCX files are unzipped, corrupted XML components (such as <span class="mono">word/document.xml</span>) are repaired, then the archive is repackaged into a working document.</p>
+            <div class="cap-grid">
+              <div class="cap-item">Structural Analysis</div>
+              <div class="cap-item">PDF Header Repair</div>
+              <div class="cap-item">DOCX / XML Reconstruction</div>
+              <div class="cap-item">Hex-Level Editing</div>
+              <div class="cap-item">ZIP Repackaging</div>
+              <div class="cap-item">Command-line Repair</div>
+              <div class="cap-item">Content Verification</div>
+              <div class="cap-item">Clean-Copy Delivery</div>
+            </div>
+            <button class="btn btn-navy" onclick="showPage('contact')" style="margin-top:1.8rem">Repair a Corrupted File</button>
+          </div>
+          <div class="svc-vis-panel">
+            <div class="svc-vis-head">
+              <div class="svc-vis-icon">🛠️</div>
+              <div><h4>Repair Workflow</h4><span>Standard Engagement Process</span></div>
+            </div>
+            <div class="svc-vis-body">
+              <div class="pvs">
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">01</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Receive &amp; Analyse</h5><p>Inspect the corrupted file using hex editors and command-line utilities to locate the damage.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">02</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Repair Components</h5><p>Fix headers, [Content_Types].xml, _rels/.rels and damaged internal XML parts.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">03</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Repackage</h5><p>Re-wrap the repaired structure back into a valid PDF or DOCX container.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">04</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Content Verification</h5><p>Open and test the repaired file to confirm all content has been recovered.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">05</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Delivery &amp; Report</h5><p>Deliver a clean copy together with a recovery report explaining the repair.</p></div></div>
+              </div>
+              <div class="del-box"><h5>Deliverables</h5><ul>
+                <li>Repaired, working file(s)</li>
+                <li>Content recovery verification</li>
+                <li>Clean-copy delivery</li>
+                <li>Root-cause notes</li>
+                <li>Prevention recommendations</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: MALWARE ANALYSIS -->
+      <div id="tab-malware" class="svc-panel">
+        <div class="svc-detail-grid">
+          <div class="svc-body">
+            <div class="svc-badge">03 / Malware Analysis</div>
+            <div class="eyebrow">Threat Intelligence</div>
+            <h2>Understand What the Malware Was Really Doing</h2>
+            <div class="dg"></div>
+            <p>When a security incident occurs, understanding the malware involved is critical to determining the full scope of the breach, the attacker's objectives, and the data at risk. ZeroLoss combines static, dynamic and reputation analysis to go far beyond antivirus detection.</p>
+            <p>Our analysts examine suspicious files without execution, verify reputation against known signatures, then run samples in a controlled sandbox to observe file, registry and network behavior — extracting the indicators you need to contain the threat.</p>
+            <div class="cap-grid">
+              <div class="cap-item">Static Analysis</div>
+              <div class="cap-item">Dynamic Behavioral Analysis</div>
+              <div class="cap-item">Sandbox Execution</div>
+              <div class="cap-item">Reputation Analysis</div>
+              <div class="cap-item">Sysinternals Monitoring</div>
+              <div class="cap-item">Persistence Detection</div>
+              <div class="cap-item">IOC Extraction</div>
+              <div class="cap-item">C2 Infrastructure Mapping</div>
+            </div>
+            <button class="btn btn-navy" onclick="showPage('contact')" style="margin-top:1.8rem">Request Malware Analysis</button>
+          </div>
+          <div class="svc-vis-panel">
+            <div class="svc-vis-head">
+              <div class="svc-vis-icon">🦠</div>
+              <div><h4>Analysis Workflow</h4><span>Standard Engagement Process</span></div>
+            </div>
+            <div class="svc-vis-body">
+              <div class="pvs">
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">01</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Sample Intake &amp; Hashing</h5><p>Secure receipt and SHA256/MD5 verification of all submitted samples.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">02</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Static Analysis</h5><p>Examine the file without execution — strings, headers, metadata and code anomalies.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">03</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Reputation Analysis</h5><p>Check known signatures and reputation against threat intelligence sources.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">04</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Dynamic / Sandbox Execution</h5><p>Run the sample in a sandbox to observe file, registry and network behavior.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">05</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Report &amp; Briefing</h5><p>IOCs, behavior findings and mitigation recommendations delivered to you.</p></div></div>
+              </div>
+              <div class="del-box"><h5>Deliverables</h5><ul>
+                <li>Detailed technical analysis report</li>
+                <li>Executive summary</li>
+                <li>Full IOC list</li>
+                <li>Persistence &amp; behavior findings</li>
+                <li>Mitigation recommendations</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: AWARENESS TRAINING -->
+      <div id="tab-training" class="svc-panel">
+        <div class="svc-detail-grid">
+          <div class="svc-body">
+            <div class="svc-badge">04 / Awareness Training</div>
+            <div class="eyebrow">Security Education</div>
+            <h2>Your People Are Your Most Important Security Control</h2>
+            <div class="dg"></div>
+            <p>Technology alone cannot defend an organization. Human error remains a leading cause of security incidents. ZeroLoss delivers scenario-driven, measurable security awareness training that turns your workforce into an active line of defense.</p>
+            <p>We begin with a user risk assessment covering phishing, weak passwords and unsafe device use, then deliver tailored workshops, webinars and practical exercises — measured with quizzes, scenario exercises and simulated attacks.</p>
+            <div class="cap-grid">
+              <div class="cap-item">User Risk Assessment</div>
+              <div class="cap-item">Phishing Simulations</div>
+              <div class="cap-item">Social Engineering Defense</div>
+              <div class="cap-item">Workshops &amp; Webinars</div>
+              <div class="cap-item">Practical Exercises</div>
+              <div class="cap-item">Comprehension Quizzes</div>
+              <div class="cap-item">Scenario Exercises</div>
+              <div class="cap-item">Completion Certificates</div>
+            </div>
+            <button class="btn btn-navy" onclick="showPage('contact')" style="margin-top:1.8rem">Request Training Program</button>
+          </div>
+          <div class="svc-vis-panel">
+            <div class="svc-vis-head">
+              <div class="svc-vis-icon">🎓</div>
+              <div><h4>Training Workflow</h4><span>Standard Program Structure</span></div>
+            </div>
+            <div class="svc-vis-body">
+              <div class="pvs">
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">01</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>User Risk Assessment</h5><p>Baseline testing of phishing awareness, password hygiene and device safety.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">02</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Program Design</h5><p>Custom curriculum aligned to your organization's specific risks.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">03</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Training Delivery</h5><p>Workshops, webinars and practical exercises — in-person or virtual.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">04</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Simulation &amp; Testing</h5><p>Simulated attacks, quizzes and scenarios to measure and reinforce learning.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">05</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Measurement &amp; Report</h5><p>Before/after metrics, completion certificates and improvement roadmap.</p></div></div>
+              </div>
+              <div class="del-box"><h5>Deliverables</h5><ul>
+                <li>Pre/post assessment results</li>
+                <li>Training completion certificates</li>
+                <li>Phishing simulation results</li>
+                <li>Risk reduction report</li>
+                <li>Awareness improvement roadmap</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: DFIR -->
+      <div id="tab-dfir" class="svc-panel">
+        <div class="svc-detail-grid">
+          <div class="svc-body">
+            <div class="svc-badge">05 / DFIR</div>
+            <div class="eyebrow">Incident Response</div>
+            <h2>Investigate, Contain &amp; Recover From Cyber Incidents</h2>
+            <div class="dg"></div>
+            <p>Digital Forensics and Incident Response combines forensic investigation with structured incident handling. When a client reports an incident, ZeroLoss collects initial information, identifies affected systems, and selects the appropriate investigation approach based on your requirements.</p>
+            <p>We follow a documented DFIR lifecycle — from triage and containment through evidence acquisition, forensic analysis and timeline reconstruction, to eradication, recovery and a full incident report — adapting every step to the incident type while preserving evidence integrity.</p>
+            <div class="cap-grid">
+              <div class="cap-item">Incident Triage</div>
+              <div class="cap-item">Containment</div>
+              <div class="cap-item">Evidence Acquisition</div>
+              <div class="cap-item">Memory Forensics</div>
+              <div class="cap-item">Log &amp; Network Analysis</div>
+              <div class="cap-item">Timeline Reconstruction</div>
+              <div class="cap-item">Eradication &amp; Recovery</div>
+              <div class="cap-item">Incident Reporting</div>
+            </div>
+            <button class="btn btn-navy" onclick="showPage('contact')" style="margin-top:1.8rem">Report an Incident</button>
+          </div>
+          <div class="svc-vis-panel">
+            <div class="svc-vis-head">
+              <div class="svc-vis-icon">🛡️</div>
+              <div><h4>DFIR Workflow</h4><span>Standard Investigation Lifecycle</span></div>
+            </div>
+            <div class="svc-vis-body">
+              <div class="pvs">
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">01</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Incident Triage</h5><p>Assess the incident, identify affected devices, and determine severity and impact.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">02</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Containment</h5><p>Isolate compromised systems to prevent further damage and unauthorized access.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">03</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Evidence Acquisition</h5><p>Collect and preserve evidence from storage, logs, memory and network sources.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">04</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Forensic Analysis</h5><p>Examine evidence to identify attack methods, suspicious activity and compromised data.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">05</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Timeline Reconstruction</h5><p>Correlate multi-source evidence to reconstruct the sequence of events.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">06</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Eradication &amp; Recovery</h5><p>Remove threats, fix vulnerabilities and restore systems to normal operation.</p></div></div>
+                <div class="pvs-item"><div class="pvs-left"><div class="pvs-dot">07</div><div class="pvs-line"></div></div><div class="pvs-content"><h5>Incident Reporting</h5><p>Deliver findings, supporting evidence, impact and prevention recommendations.</p></div></div>
+              </div>
+              <div class="del-box"><h5>Deliverables</h5><ul>
+                <li>Forensic investigation report</li>
+                <li>Evidence inventory &amp; chain-of-custody</li>
+                <li>Reconstructed timeline of events</li>
+                <li>IOC list</li>
+                <li>Remediation &amp; prevention recommendations</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec bg-off">
+    <div class="wrap">
+      <div style="text-align:center" class="rv">
+        <div class="eyebrow center">Transparent Pricing</div>
+        <h2>Affordable, Pay-As-You-Go Rates</h2>
+        <p style="max-width:520px;margin:.9rem auto 0">Simple, transparent pricing designed for startups and SMEs. A small case setup fee applies per engagement.</p>
+      </div>
+      <div class="price-grid rv">
+        <div class="price-card">
+          <div class="price-head"><div class="price-icon">🗂️</div><h3>File Recovery</h3></div>
+          <div class="price-rows">
+            <div class="price-row"><span class="pr-l">Small Case <em>10–50 files</em></span><span class="pr-v">$1<small>/file</small></span></div>
+            <div class="price-row"><span class="pr-l">Medium Case <em>50–300 files</em></span><span class="pr-v">$0.50<small>/file</small></span></div>
+            <div class="price-row"><span class="pr-l">Large Case <em>300–2000 files</em></span><span class="pr-v">$0.25<small>/file</small></span></div>
+          </div>
+          <div class="price-foot">+ $10 case setup per engagement</div>
+        </div>
+        <div class="price-card">
+          <div class="price-head"><div class="price-icon">🦠</div><h3>Malware Analysis</h3></div>
+          <div class="price-rows">
+            <div class="price-row"><span class="pr-l">Basic <em>few files + scan</em></span><span class="pr-v">$25<small>/case</small></span></div>
+            <div class="price-row"><span class="pr-l">Standard <em>infected device</em></span><span class="pr-v">$50<small>/case</small></span></div>
+            <div class="price-row"><span class="pr-l">Advanced <em>ransomware</em></span><span class="pr-v">$80–200<small>/case</small></span></div>
+          </div>
+          <div class="price-foot">+ $10 case setup per engagement</div>
+        </div>
+        <div class="price-card">
+          <div class="price-head"><div class="price-icon">🎓</div><h3>Security Awareness</h3></div>
+          <div class="price-rows">
+            <div class="price-row"><span class="pr-l">Small <em>&lt;50 people</em></span><span class="pr-v">$150<small>+ 1 sim</small></span></div>
+            <div class="price-row"><span class="pr-l">Medium <em>50–100 people</em></span><span class="pr-v">$300<small>+ 1 sim</small></span></div>
+            <div class="price-row"><span class="pr-l">Large <em>100+ people</em></span><span class="pr-v">$500<small>+ sim + certs</small></span></div>
+          </div>
+          <div class="price-foot">+ $10 case setup per engagement</div>
+        </div>
+        <div class="price-card">
+          <div class="price-head"><div class="price-icon">🛡️</div><h3>DFIR</h3></div>
+          <div class="price-rows">
+            <div class="price-row"><span class="pr-l">Basic <em>single device</em></span><span class="pr-v">$200<small>/case</small></span></div>
+            <div class="price-row"><span class="pr-l">Standard <em>multiple devices</em></span><span class="pr-v">$500<small>/case</small></span></div>
+            <div class="price-row"><span class="pr-l">Advanced <em>network-wide</em></span><span class="pr-v">$1000<small>/case</small></span></div>
+          </div>
+          <div class="price-foot">+ $15 case setup per engagement</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="wrap">
+      <div class="eyebrow center" style="color:var(--gold)">Start Today</div>
+      <h2>Not Sure Which Service You Need?</h2>
+      <p>Our forensic consultants will help identify the right approach — at no obligation.</p>
+      <div class="cta-btns">
+        <button class="btn btn-gold"  onclick="showPage('contact')">Free Consultation</button>
+        <button class="btn btn-white" onclick="showPage('about')">Meet Our Team</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="foot-logo"><div class="foot-mark">ZL</div>Zero<span>Loss</span></div><p>Affordable digital forensics and cybersecurity for startups and SMEs in Cambodia.</p></div>
+      <div class="foot-col"><h5>Navigation</h5><ul><li><span onclick="showPage('home')">Home</span></li><li><span onclick="showPage('services')">Services</span></li><li><span onclick="showPage('about')">About Us</span></li><li><span onclick="showPage('contact')">Contact</span></li></ul></div>
+      <div class="foot-col"><h5>Services</h5><ul><li><span onclick="goService('deleted')">Deleted File Recovery</span></li><li><span onclick="goService('corrupt')">File Corruption Repair</span></li><li><span onclick="goService('malware')">Malware Analysis</span></li><li><span onclick="goService('training')">Awareness Training</span></li><li><span onclick="goService('dfir')">DFIR</span></li></ul></div>
+      <div class="foot-col"><h5>Contact</h5><div class="fci"><span class="fc-label">Email</span><span>contact@zeroloss.io</span></div><div class="fci"><span class="fc-label">Phone</span><span>+855 81 622 818</span></div><div class="fci"><span class="fc-label">Hours</span><span>24/7 Emergency Line</span></div><div class="fci"><span class="fc-label">Based</span><span>Phnom Penh, Cambodia</span></div></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 ZeroLoss Digital Forensics. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></span></div>
+  </div></footer>
+</div><!-- /page-services -->
+
+
+<!-- ══════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="ph"><div class="wrap">
+    <span class="ph-label">// About ZeroLoss</span>
+    <h1>Built for Startups.<br>Backed by Evidence.</h1>
+    <p>ZeroLoss helps Cambodia's startups and SMEs protect, recover and investigate their digital assets — affordably and with forensic rigor.</p>
+    <div class="breadcrumb"><span class="bc-link" onclick="showPage('home')">Home</span>&nbsp;/&nbsp;<span>About</span></div>
+  </div></div>
+
+  <!-- MISSION -->
+  <section class="sec"><div class="wrap">
+    <div class="about-grid">
+      <div class="about-vis rv">
+        <div class="mission-quote">"We leave <em>no evidence</em> behind — and neither should you."</div>
+        <div class="mission-auth">
+          <div class="m-av">ZL</div>
+          <div><div class="m-name">ZeroLoss Team</div><div class="m-role">Digital Forensics Division</div></div>
+        </div>
+      </div>
+      <div class="rv rv2">
+        <div class="eyebrow">Our Mission</div>
+        <h2>Affordable Digital Forensics for Growing Businesses</h2>
+        <div class="dg"></div>
+        <p style="margin-bottom:1rem">ZeroLoss is a digital forensic service built for startups and technology-based SMEs in Cambodia that run on digital systems but may not have the budget or in-house expertise for full-scale cybersecurity.</p>
+        <p style="margin-bottom:1rem">We provide file recovery (including corrupted and permanently deleted files), malware analysis, cybersecurity awareness training, and Digital Forensics and Incident Response — delivered with affordability, quality, efficiency, accountability and consistency.</p>
+        <p>Based in Phnom Penh, we help organizations prevent cyber threats, reduce human error, preserve digital evidence, and protect critical data so they can keep operating with confidence.</p>
+        <button class="btn btn-navy" onclick="showPage('services')" style="margin-top:1.8rem">Explore Our Services</button>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- ABOUT STATS -->
+  <div style="background:var(--blue);padding:.5rem 0"><div class="wrap">
+    <div class="about-stats-row">
+      <div class="ab-stat"><span class="ab-stat-n">44,000+</span><span class="ab-stat-l">SMEs in Cambodia</span></div>
+      <div class="ab-stat"><span class="ab-stat-n">200</span><span class="ab-stat-l">Technology Startups</span></div>
+      <div class="ab-stat"><span class="ab-stat-n">B2B</span><span class="ab-stat-l">Business Model</span></div>
+      <div class="ab-stat"><span class="ab-stat-n">$10–50</span><span class="ab-stat-l">Pay-As-You-Go Range</span></div>
+    </div>
+  </div></div>
+
+  <!-- VALUES -->
+  <section class="sec bg-off"><div class="wrap">
+    <div style="text-align:center" class="rv">
+      <div class="eyebrow center">Our Values</div>
+      <h2>The Principles That Guide<br>Every Case</h2>
+    </div>
+    <div class="values-grid rv">
+      <div class="val-card" data-n="01"><div class="val-icon">⚖️</div><h3>Integrity Above All</h3><p>We never compromise on accuracy, objectivity or completeness. Our conclusions follow the evidence — not the expectations of any party.</p></div>
+      <div class="val-card" data-n="02"><div class="val-icon">🔬</div><h3>Scientific Rigor</h3><p>Every analysis follows documented, repeatable forensic methodology so findings can be independently verified.</p></div>
+      <div class="val-card" data-n="03"><div class="val-icon">🤝</div><h3>Client Confidentiality</h3><p>Strict confidentiality is the foundation of every engagement. All client information and evidence is handled under NDA.</p></div>
+      <div class="val-card" data-n="04"><div class="val-icon">⚡</div><h3>Urgency &amp; Responsiveness</h3><p>Digital evidence degrades. We operate with the urgency active incidents demand, with 24/7 emergency response.</p></div>
+      <div class="val-card" data-n="05"><div class="val-icon">💸</div><h3>Affordability</h3><p>Fair, transparent pricing that keeps professional forensics within reach of startups and SMEs.</p></div>
+      <div class="val-card" data-n="06"><div class="val-icon">🌏</div><h3>Regional Commitment</h3><p>We are committed to raising the standard of digital forensics across Cambodia and Southeast Asia.</p></div>
+    </div>
+  </div></section>
+
+  <!-- KEY PARTNERS -->
+  <section class="sec"><div class="wrap">
+    <div style="text-align:center" class="rv">
+      <div class="eyebrow center">Partners</div>
+      <h2>Our Key Partners</h2>
+      <p style="max-width:520px;margin:.8rem auto 0">We collaborate with key partners to ensure effective implementation, regulatory alignment and technical support.</p>
+    </div>
+    <div class="certs-grid rv">
+      <div class="cert-card"><div class="cert-logo">MPTC</div><h4>Ministry of Post and Telecommunications</h4><p>Regulatory guidance &amp; policy support</p></div>
+      <div class="cert-card"><div class="cert-logo">ACCD</div><h4>Anti Cyber Crime Department</h4><p>Cybersecurity enforcement &amp; expertise</p></div>
+      <div class="cert-card"><div class="cert-logo">IDRI</div><h4>CADT-IDRI</h4><p>Research, technical expertise &amp; training</p></div>
+      <div class="cert-card"><div class="cert-logo">CADT</div><h4>Cambodia Academy of Digital Technology</h4><p>Academic &amp; research collaboration</p></div>
+    </div>
+  </div></section>
+
+  <!-- TOOLS -->
+  <section class="sec bg-off"><div class="wrap">
+    <div style="text-align:center" class="rv">
+      <div class="eyebrow center">Tools &amp; Technologies</div>
+      <h2>Professional Forensic Toolkit</h2>
+      <p style="max-width:560px;margin:.8rem auto 0">We test our methods in a secure environment using a combination of industry-standard forensic, repair and malware-analysis tools.</p>
+    </div>
+    <div class="values-grid rv">
+      <div class="val-card" data-n="01"><div class="val-icon">🔎</div><h3>Forensics</h3><p>PhotoRec, Autopsy, Recuva, Windows File Recovery.</p></div>
+      <div class="val-card" data-n="02"><div class="val-icon">🧩</div><h3>File Repair</h3><p>HxD Hex Editor, VS Code, command-line zip/unzip utilities.</p></div>
+      <div class="val-card" data-n="03"><div class="val-icon">🦠</div><h3>Malware &amp; DFIR</h3><p>Sysinternals (TCPView, ProcMon, Autoruns), VirusTotal, Any.Run, Volatility, FTK Imager, Wireshark.</p></div>
+    </div>
+  </div></section>
+
+  <section class="cta-banner"><div class="wrap">
+    <div class="eyebrow center" style="color:var(--gold)">Work With Us</div>
+    <h2>Partner With a Team<br>That Puts Evidence First</h2>
+    <p>Whether you need file recovery, malware analysis or incident response — our team is ready to engage.</p>
+    <div class="cta-btns">
+      <button class="btn btn-gold"  onclick="showPage('contact')">Contact Us</button>
+      <button class="btn btn-white" onclick="showPage('services')">View Services</button>
+    </div>
+  </div></section>
+
+  <footer class="footer"><div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="foot-logo"><div class="foot-mark">ZL</div>Zero<span>Loss</span></div><p>Affordable digital forensics and cybersecurity for startups and SMEs in Cambodia.</p></div>
+      <div class="foot-col"><h5>Navigation</h5><ul><li><span onclick="showPage('home')">Home</span></li><li><span onclick="showPage('services')">Services</span></li><li><span onclick="showPage('about')">About Us</span></li><li><span onclick="showPage('contact')">Contact</span></li></ul></div>
+      <div class="foot-col"><h5>Services</h5><ul><li><span onclick="goService('deleted')">Deleted File Recovery</span></li><li><span onclick="goService('corrupt')">File Corruption Repair</span></li><li><span onclick="goService('malware')">Malware Analysis</span></li><li><span onclick="goService('training')">Awareness Training</span></li><li><span onclick="goService('dfir')">DFIR</span></li></ul></div>
+      <div class="foot-col"><h5>Contact</h5><div class="fci"><span class="fc-label">Email</span><span>contact@zeroloss.io</span></div><div class="fci"><span class="fc-label">Phone</span><span>+855 81 622 818</span></div><div class="fci"><span class="fc-label">Hours</span><span>24/7 Emergency Line</span></div><div class="fci"><span class="fc-label">Based</span><span>Phnom Penh, Cambodia</span></div></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 ZeroLoss Digital Forensics. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></span></div>
+  </div></footer>
+</div><!-- /page-about -->
+
+
+<!-- ══════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="ph"><div class="wrap">
+    <span class="ph-label">// Contact Us</span>
+    <h1>Let's Open<br>Your Case</h1>
+    <p>Reach out for a confidential consultation. Our forensic team responds within 2 hours — or immediately for active incidents.</p>
+    <div class="breadcrumb"><span class="bc-link" onclick="showPage('home')">Home</span>&nbsp;/&nbsp;<span>Contact</span></div>
+  </div></div>
+
+  <section class="sec"><div class="wrap">
+    <div class="contact-layout">
+
+      <!-- LEFT: CONTACT INFO -->
+      <div class="contact-left rv">
+        <div class="eyebrow">Get in Touch</div>
+        <h2>We Respond<br>Within 2 Hours</h2>
+        <div class="dg"></div>
+        <p>All inquiries are treated with strict confidentiality. Whether responding to an active incident or planning proactively, our team is here to help.</p>
+        <div class="cc"><div class="cc-icon">📧</div><div><div class="cc-label">Email</div><div class="cc-val">contact@zeroloss.io</div><div class="cc-note">General &amp; case inquiries</div></div></div>
+        <div class="cc"><div class="cc-icon">📞</div><div><div class="cc-label">Phone</div><div class="cc-val">+855 81 622 818</div><div class="cc-note">Mon–Fri, 8am–6pm ICT</div></div></div>
+        <div class="cc"><div class="cc-icon">📍</div><div><div class="cc-label">Location</div><div class="cc-val">Phnom Penh, Cambodia</div><div class="cc-note">Regional engagements available</div></div></div>
+        <div class="cc"><div class="cc-icon">⏱️</div><div><div class="cc-label">Response Time</div><div class="cc-val">Under 2 hours</div><div class="cc-note">All standard inquiries</div></div></div>
+        <div class="emerg-box">
+          <div class="emerg-badge">Active Incident?</div>
+          <h4>24/7 Emergency Hotline</h4>
+          <p>If you are experiencing an active breach, ransomware attack, or data loss event — call our emergency line immediately. Time is critical.</p>
+          <button class="btn btn-gold">📞 Call Emergency Line</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="rv rv2">
+        <div class="form-panel">
+          <div class="form-head">
+            <h3>Submit a Case Inquiry</h3>
+            <p>Complete the form and a forensic consultant will be in touch shortly.</p>
+          </div>
+          <div class="form-body">
+            <form id="contactForm" onsubmit="submitForm(event)">
+              <div class="fgrid">
+                <div class="ff"><label>First Name <span class="req">*</span></label><input type="text" placeholder="e.g. Sophea" required/></div>
+                <div class="ff"><label>Last Name <span class="req">*</span></label><input type="text" placeholder="e.g. Ratha" required/></div>
+              </div>
+              <div class="ff"><label>Organization / Company</label><input type="text" placeholder="Your company or institution"/></div>
+              <div class="fgrid">
+                <div class="ff"><label>Email Address <span class="req">*</span></label><input type="email" placeholder="you@company.com" required/></div>
+                <div class="ff"><label>Phone Number</label><input type="tel" placeholder="+855 81 622 818"/></div>
+              </div>
+              <div class="ff">
+                <label>Service Required <span class="req">*</span></label>
+                <select required>
+                  <option value="">— Select a service —</option>
+                  <option>Deleted File Recovery</option>
+                  <option>File Corruption Repair</option>
+                  <option>Malware Analysis</option>
+                  <option>Awareness Training</option>
+                  <option>Digital Forensics &amp; Incident Response (DFIR)</option>
+                </select>
+              </div>
+              <div class="ff">
+                <label>Case Urgency</label>
+                <div class="urgency-row">
+                  <input type="radio" name="urg" id="u1" class="urg-opt" value="standard" checked/>
+                  <label for="u1" class="urg-label">Standard (5–7 days)</label>
+                  <input type="radio" name="urg" id="u2" class="urg-opt" value="priority"/>
+                  <label for="u2" class="urg-label">Priority (2–3 days)</label>
+                  <input type="radio" name="urg" id="u3" class="urg-opt" value="emergency"/>
+                  <label for="u3" class="urg-label">🚨 Emergency</label>
+                </div>
+              </div>
+              <div class="ff"><label>Brief Description <span class="req">*</span></label><textarea placeholder="Describe the situation and what outcome you're looking for..." required></textarea></div>
+              <div class="form-notice">🔒&nbsp; All information is treated with strict confidentiality under our <strong>Non-Disclosure Agreement</strong>. We do not share client information with third parties.</div>
+              <div class="submit-row">
+                <button type="submit" class="btn btn-navy" id="submitBtn">Submit Inquiry →</button>
+                <span class="submit-note">We'll respond within 2 hours</span>
+              </div>
+            </form>
+            <div class="form-success" id="formSuccess">
+              <div class="succ-icon">✅</div>
+              <h4>Inquiry Received</h4>
+              <p>A ZeroLoss consultant will contact you within 2 hours to discuss your case in confidence.</p>
+              <p style="margin-top:.7rem;font-size:.76rem;color:var(--g400)">Case reference: <strong>#ZL-2026-<span id="caseRef"></span></strong></p>
+              <button class="btn btn-outline" onclick="showPage('home')" style="margin-top:1.5rem">Return to Home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div></section>
+
+  <!-- FAQ -->
+  <section class="sec bg-off"><div class="wrap">
+    <div style="text-align:center" class="rv">
+      <div class="eyebrow center">FAQ</div>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-grid rv">
+      <div class="faq-item"><div class="faq-q">How quickly can ZeroLoss respond to an active incident?</div><div class="faq-a">For emergency engagements, our team can begin remote forensic response within 1–2 hours. On-site deployment in Phnom Penh can typically be arranged within 4 hours.</div></div>
+      <div class="faq-item"><div class="faq-q">Can deleted files really be recovered?</div><div class="faq-a">In many cases, yes. Deleting a file usually removes only its reference while the data remains until overwritten. However, overwritten data and SSDs with TRIM enabled may be unrecoverable.</div></div>
+      <div class="faq-item"><div class="faq-q">Is my information kept confidential?</div><div class="faq-a">Absolutely. All client communications and case details are protected under strict NDA and professional confidentiality obligations. We do not disclose client cases under any circumstances.</div></div>
+      <div class="faq-item"><div class="faq-q">What file types can you repair?</div><div class="faq-a">We currently repair corrupted PDF and DOCX (Microsoft Word) files through structural analysis and component-level reconstruction. Support for more formats is planned.</div></div>
+      <div class="faq-item"><div class="faq-q">How much do your services cost?</div><div class="faq-a">Pricing is pay-as-you-go and transparent: file recovery from $0.25/file, malware analysis from $25/case, awareness training from $150, and DFIR from $200/case. A small case setup fee applies per engagement.</div></div>
+      <div class="faq-item"><div class="faq-q">Do you work with organizations outside Cambodia?</div><div class="faq-a">Yes. While headquartered in Phnom Penh, we provide remote services across Southeast Asia and can arrange on-site deployment for complex engagements.</div></div>
+      <div class="faq-item"><div class="faq-q">How long does a typical investigation take?</div><div class="faq-a">Standard malware analysis or file recovery is typically completed within 2–5 business days. DFIR timelines depend on the scope and complexity of the incident.</div></div>
+      <div class="faq-item"><div class="faq-q">What do your reports include?</div><div class="faq-a">All engagements include a detailed technical report and an executive summary. DFIR cases also include evidence inventories, reconstructed timelines, IOC lists and remediation recommendations.</div></div>
+    </div>
+  </div></section>
+
+  <footer class="footer"><div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="foot-logo"><div class="foot-mark">ZL</div>Zero<span>Loss</span></div><p>Affordable digital forensics and cybersecurity for startups and SMEs in Cambodia.</p></div>
+      <div class="foot-col"><h5>Navigation</h5><ul><li><span onclick="showPage('home')">Home</span></li><li><span onclick="showPage('services')">Services</span></li><li><span onclick="showPage('about')">About Us</span></li><li><span onclick="showPage('contact')">Contact</span></li></ul></div>
+      <div class="foot-col"><h5>Services</h5><ul><li><span onclick="goService('deleted')">Deleted File Recovery</span></li><li><span onclick="goService('corrupt')">File Corruption Repair</span></li><li><span onclick="goService('malware')">Malware Analysis</span></li><li><span onclick="goService('training')">Awareness Training</span></li><li><span onclick="goService('dfir')">DFIR</span></li></ul></div>
+      <div class="foot-col"><h5>Contact</h5><div class="fci"><span class="fc-label">Email</span><span>contact@zeroloss.io</span></div><div class="fci"><span class="fc-label">Phone</span><span>+855 81 622 818</span></div><div class="fci"><span class="fc-label">Hours</span><span>24/7 Emergency Line</span></div><div class="fci"><span class="fc-label">Based</span><span>Phnom Penh, Cambodia</span></div></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 ZeroLoss Digital Forensics. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></span></div>
+  </div></footer>
+</div><!-- /page-contact -->
+
+
+<!-- SCROLL-TO-TOP BUTTON -->
+<button class="scrolltop" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+<!-- JavaScript — loaded last for performance -->
+<script src="zeroloss.js"></script>
+
+</body>
+</html>

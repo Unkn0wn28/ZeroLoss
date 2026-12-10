@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0a0e27"/>
+  <polygon points="12.8,12.8 51.2,12.8 51.2,32 32,56.3 12.8,32" fill="#00ff88"/>
+  <text x="32" y="35" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif"
+        font-weight="bold" font-size="24" fill="#0a0e27">Z</text>
+</svg>
