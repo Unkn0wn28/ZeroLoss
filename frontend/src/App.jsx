@@ -117,7 +117,7 @@ function App() {
   }
 
   return (
-    <div className="bg-[#0a0e27] text-[#00ff88] font-mono overflow-x-hidden relative min-h-screen">
+    <div className="animated-gradient text-[#00ff88] font-mono overflow-x-clip relative min-h-screen">
 
       {/* BACKGROUND SCANLINE EFFECT */}
       <div className="fixed inset-0 pointer-events-none opacity-20 z-0 bg-[repeating-linear-gradient(0deg,rgba(0,255,136,0.05)_0px,rgba(0,255,136,0.05)_1px,transparent_1px,transparent_2px)] animate-pulse"></div>

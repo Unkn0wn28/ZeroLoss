@@ -13,6 +13,22 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* animated blue gradient background */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animated-gradient {
+  background: linear-gradient(-45deg, #0a0e27, #0e2148, #143a75, #0e2148, #0a0e27);
+  background-size: 300% 300%;
+  background-attachment: fixed;
+  animation: gradientShift 22s ease infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated-gradient { animation: none; }
+}
+
 /* blinking terminal cursor */
 @keyframes blink {
   0%, 49% { opacity: 1; }
