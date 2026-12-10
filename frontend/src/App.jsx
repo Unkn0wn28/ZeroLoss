@@ -85,13 +85,6 @@ const VALUES = [
   ['Confidentiality', 'All client information and evidence handled under strict NDA.'],
 ]
 
-const PARTNERS = [
-  ['MPTC', 'Ministry of Post and Telecommunications', 'Regulatory guidance & policy support'],
-  ['ACCD', 'Anti Cyber Crime Department', 'Cybersecurity enforcement & expertise'],
-  ['IDRI', 'CADT-IDRI', 'Research, technical expertise & training'],
-  ['CADT', 'Cambodia Academy of Digital Technology', 'Academic & research collaboration'],
-]
-
 const TOOLS = [
   ['Forensics', ['PhotoRec', 'Autopsy', 'Recuva', 'Windows File Recovery']],
   ['File Repair', ['HxD Hex Editor', 'VS Code', 'zip / unzip']],
@@ -277,18 +270,6 @@ function App() {
             <div key={i} className="border border-green-500 p-4 hover:bg-green-500 hover:text-black transition">
               <h4 className="font-bold">{v[0]}</h4>
               <p className="text-sm text-gray-300">{v[1]}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* PARTNERS */}
-        <h3 className="text-xl mb-4">&gt; partners.list</h3>
-        <div className="grid md:grid-cols-4 gap-4 mb-12">
-          {PARTNERS.map((p, i) => (
-            <div key={i} className="border border-green-500 p-4 text-center">
-              <div className="w-14 h-14 mx-auto border-2 border-green-500 flex items-center justify-center font-bold mb-3">{p[0]}</div>
-              <h4 className="text-sm font-bold">{p[1]}</h4>
-              <p className="text-xs text-gray-400 mt-1">{p[2]}</p>
             </div>
           ))}
         </div>
