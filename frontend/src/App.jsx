@@ -84,9 +84,25 @@ const VALUES = [
 ]
 
 const TOOLS = [
-  ['Forensics', ['PhotoRec', 'Autopsy', 'Recuva', 'Windows File Recovery']],
-  ['File Repair', ['HxD Hex Editor', 'VS Code', 'zip / unzip']],
-  ['Malware & DFIR', ['Sysinternals', 'VirusTotal', 'Any.Run', 'Volatility', 'FTK Imager', 'Wireshark']],
+  ['Forensics', [
+    ['PhotoRec', 'File carving'],
+    ['Autopsy', 'Disk forensics'],
+    ['Recuva', 'File recovery'],
+    ['Windows File Recovery', 'Microsoft utility'],
+  ]],
+  ['File Repair', [
+    ['HxD Hex Editor', 'Hex editing'],
+    ['VS Code', 'XML repair'],
+    ['zip / unzip', 'Repackaging'],
+  ]],
+  ['Malware & DFIR', [
+    ['Sysinternals', 'Live triage'],
+    ['VirusTotal', 'Reputation'],
+    ['Any.Run', 'Sandbox analysis'],
+    ['Volatility', 'Memory forensics'],
+    ['FTK Imager', 'Disk imaging'],
+    ['Wireshark', 'Network capture'],
+  ]],
 ]
 
 const STATS = [
@@ -593,24 +609,35 @@ function App() {
             ))}
           </div>
 
-          <h3 className="mb-5 font-display text-xl font-bold text-ink">Toolkit</h3>
+          <h3 className="mb-1 font-display text-xl font-bold text-ink">Toolkit</h3>
+          <p className="mb-6 text-sm text-muted">Industry-standard forensic tools.</p>
           <div className="grid gap-4 md:grid-cols-3">
             {TOOLS.map((t, i) => (
               <Reveal key={t[0]} delay={i * 70} className="h-full">
-                <div className="h-full rounded-3xl border border-ink/5 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:shadow-soft">
-                  <h4 className="mb-4 flex items-center gap-2.5 font-display font-bold text-ink">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-lime to-lime-deep text-forest">
-                      {i === 0 ? <FaSearch /> : i === 1 ? <FaTools /> : <FaBug />}
-                    </span>
-                    {t[0]}
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {t[1].map((tool) => (
-                      <span key={tool} className="rounded-full bg-cream px-3 py-1 text-xs font-medium text-forest">
-                        {tool}
+                <div className="h-full rounded-3xl border border-ink/5 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-lime-deep/40 hover:shadow-soft">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <h4 className="flex items-center gap-2.5 font-display font-bold text-ink">
+                      <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-lime to-lime-deep text-forest">
+                        {i === 0 ? <FaSearch /> : i === 1 ? <FaTools /> : <FaBug />}
                       </span>
-                    ))}
+                      {t[0]}
+                    </h4>
+                    <span className="rounded-full bg-lime-soft px-2.5 py-0.5 text-xs font-semibold text-forest">
+                      {t[1].length}
+                    </span>
                   </div>
+
+                  <ul>
+                    {t[1].map(([name, desc]) => (
+                      <li
+                        key={name}
+                        className="flex items-center justify-between gap-3 border-b border-ink/5 py-2.5 text-sm last:border-0"
+                      >
+                        <span className="font-semibold text-ink">{name}</span>
+                        <span className="text-right text-xs text-muted">{desc}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </Reveal>
             ))}
