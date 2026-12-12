@@ -44,37 +44,34 @@ const SERVICES = [
 
 const PRICING = [
   {
-    icon: FaFolderOpen, title: 'File Recovery', setup: '+ $10 case setup',
-    rows: [
-      ['Small Case · 10–50 files', '$1 / file'],
-      ['Medium Case · 50–300 files', '$0.50 / file'],
-      ['Large Case · 300–2000 files', '$0.25 / file'],
-    ],
+    icon: FaFolderOpen, title: 'File Recovery', from: '$0.25', unit: '/ file',
+    note: 'Volume-based recovery across small, medium and large cases.',
+    tiers: ['Small · 10–50 files', 'Medium · 50–300 files', 'Large · 300–2000 files'],
   },
   {
-    icon: FaBug, title: 'Malware Analysis', setup: '+ $10 case setup',
-    rows: [
-      ['Basic · few files + scan', '$25 / case'],
-      ['Standard · infected device', '$50 / case'],
-      ['Advanced · ransomware', '$80–200 / case'],
-    ],
+    icon: FaBug, title: 'Malware Analysis', from: '$25', unit: '/ case',
+    note: 'From quick scans to full ransomware investigations.',
+    tiers: ['Basic · few files + scan', 'Standard · infected device', 'Advanced · ransomware'],
   },
   {
-    icon: FaGraduationCap, title: 'Awareness Training', setup: '+ $10 case setup',
-    rows: [
-      ['Small · under 50 people', '$150 + 1 sim'],
-      ['Medium · 50–100 people', '$300 + 1 sim'],
-      ['Large · 100+ people', '$500 + sim + certs'],
-    ],
+    icon: FaGraduationCap, title: 'Awareness Training', from: '$150', unit: '/ session',
+    note: 'Scenario-driven training sized to your team.',
+    tiers: ['Small · under 50 people', 'Medium · 50–100 people', 'Large · 100+ people'],
   },
   {
-    icon: FaShieldAlt, title: 'DFIR', setup: '+ $15 case setup',
-    rows: [
-      ['Basic · single device', '$200 / case'],
-      ['Standard · multiple devices', '$500 / case'],
-      ['Advanced · network-wide', '$1000 / case'],
-    ],
+    icon: FaShieldAlt, title: 'DFIR', from: '$200', unit: '/ case',
+    note: 'Incident response scaled from one device to a whole network.',
+    tiers: ['Basic · single device', 'Standard · multiple devices', 'Advanced · network-wide'],
   },
+]
+
+const INCLUDES = [
+  'Documented chain-of-custody',
+  'Integrity & hash verification',
+  'Written recovery / incident report',
+  'Strict NDA & confidentiality',
+  '24/7 emergency response',
+  'Pay-as-you-go — no retainer',
 ]
 
 const VALUES = [
@@ -463,42 +460,80 @@ function App() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionHead
               eyebrow="Pricing"
-              title="Affordable, pay-as-you-go rates"
-              sub="Transparent pricing designed for startups and SMEs — no retainers required."
+              title="Transparent, pay-as-you-go pricing"
+              sub="Every engagement is scoped to your case. Rates below show the starting point — request a quote for an exact figure."
             />
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {PRICING.map((p, i) => {
-                const Icon = p.icon
-                return (
-                  <Reveal key={p.title} delay={i * 70} className="h-full">
-                    <div className="flex h-full flex-col rounded-3xl border border-ink/5 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-lime-deep/40 hover:shadow-soft">
-                      <div className="flex items-center gap-3">
-                        <span className="grid h-10 w-10 place-items-center rounded-xl bg-lime-soft text-forest">
-                          <Icon />
-                        </span>
-                        <h3 className="font-display font-bold text-ink">{p.title}</h3>
-                      </div>
+            <div className="grid gap-6 lg:grid-cols-3">
+              {/* Tiers */}
+              <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
+                {PRICING.map((p, i) => {
+                  const Icon = p.icon
+                  return (
+                    <Reveal key={p.title} delay={i * 70} className="h-full">
+                      <div className="flex h-full flex-col rounded-3xl border border-ink/5 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-lime-deep/40 hover:shadow-soft">
+                        <div className="flex items-center gap-3">
+                          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-lime to-lime-deep text-forest">
+                            <Icon />
+                          </span>
+                          <h3 className="font-display font-bold text-ink">{p.title}</h3>
+                        </div>
 
-                      <div className="mt-5 flex-1 space-y-3">
-                        {p.rows.map((r) => (
-                          <div
-                            key={r[0]}
-                            className="flex items-start justify-between gap-3 border-b border-ink/5 pb-3 text-sm last:border-0"
-                          >
-                            <span className="text-muted">{r[0]}</span>
-                            <span className="whitespace-nowrap font-semibold text-ink">{r[1]}</span>
+                        <div className="mt-5 flex items-baseline gap-1.5">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted">from</span>
+                          <span className="font-display text-3xl font-extrabold text-ink">{p.from}</span>
+                          <span className="text-sm text-muted">{p.unit}</span>
+                        </div>
+
+                        <p className="mt-2 text-sm leading-relaxed text-muted">{p.note}</p>
+
+                        <div className="mt-4 flex-1">
+                          <div className="flex flex-wrap gap-2">
+                            {p.tiers.map((t) => (
+                              <span key={t} className="rounded-full bg-cream px-3 py-1 text-xs font-medium text-forest">
+                                {t}
+                              </span>
+                            ))}
                           </div>
-                        ))}
-                      </div>
+                        </div>
 
-                      <div className="mt-5 rounded-xl bg-forest px-4 py-2.5 text-center text-xs font-semibold text-lime">
-                        {p.setup}
+                        <a
+                          href="#contact"
+                          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest transition hover:gap-3 hover:text-ink"
+                        >
+                          Request a quote <FaArrowRight className="text-xs" />
+                        </a>
                       </div>
-                    </div>
-                  </Reveal>
-                )
-              })}
+                    </Reveal>
+                  )
+                })}
+              </div>
+
+              {/* Inclusions */}
+              <Reveal delay={140} className="h-full">
+                <div className="flex h-full flex-col rounded-3xl bg-forest p-7 text-white shadow-soft">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-lime">Every case includes</div>
+                  <h3 className="mt-3 font-display text-xl font-bold">Included as standard</h3>
+
+                  <ul className="mt-6 flex-1 space-y-4">
+                    {INCLUDES.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-sm text-white/80">
+                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime text-forest">
+                          <FaCheck className="text-[10px]" />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    href="#contact"
+                    className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-lime px-6 py-3 text-sm font-bold text-ink shadow-[0_12px_28px_-12px_rgba(159,232,112,0.9)] transition hover:-translate-y-0.5 hover:bg-lime-deep"
+                  >
+                    Request a quote <FaArrowRight className="text-xs" />
+                  </a>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
