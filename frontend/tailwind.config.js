@@ -7,11 +7,40 @@ export default {
   theme: {
     extend: {
       colors: {
-        night: '#0a0e27',
-        neo: '#00ff88',
+        lime: {
+          DEFAULT: '#9FE870',
+          deep: '#7BC94B',
+          soft: '#EAFBE0',
+        },
+        ink: '#0B1F10',
+        forest: '#0E2A12',
+        cream: '#F5F8F3',
+        muted: '#5A6B5B',
       },
       fontFamily: {
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+      },
+      borderRadius: {
+        '4xl': '2rem',
+      },
+      boxShadow: {
+        card: '0 2px 24px -10px rgba(14, 42, 18, 0.18)',
+        soft: '0 24px 60px -24px rgba(14, 42, 18, 0.30)',
+      },
+      keyframes: {
+        floaty: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        floaty: 'floaty 6s ease-in-out infinite',
+        fadeUp: 'fadeUp .6s ease-out both',
       },
     },
   },

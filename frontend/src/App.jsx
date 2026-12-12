@@ -2,8 +2,9 @@ import { useState } from 'react'
 import axios from 'axios'
 import {
   FaShieldAlt, FaFolderOpen, FaTools, FaBug, FaGraduationCap,
-  FaTerminal, FaEnvelope, FaPhone, FaMapMarkerAlt, FaGlobe,
-  FaGithub, FaLinkedin, FaDatabase, FaNetworkWired, FaLock, FaSearch,
+  FaEnvelope, FaPhone, FaMapMarkerAlt, FaGlobe,
+  FaGithub, FaLinkedin, FaDatabase, FaNetworkWired, FaLock,
+  FaSearch, FaArrowRight, FaCheck, FaClock,
 } from 'react-icons/fa'
 
 /* ─────────────────────────────── DATA ─────────────────────────────── */
@@ -92,11 +93,37 @@ const TOOLS = [
 ]
 
 const STATS = [
-  ['5', 'CORE SERVICES'],
-  ['24/7', 'INCIDENT RESPONSE'],
-  ['100%', 'CHAIN-OF-CUSTODY'],
-  ['$10+', 'STARTING PRICE'],
+  ['5', 'Core services'],
+  ['24/7', 'Incident response'],
+  ['100%', 'Chain-of-custody'],
+  ['$10+', 'Starting price'],
 ]
+
+const RECOVERED = [
+  { name: 'Q3_financials.xlsx', meta: 'NTFS · 1.2 MB', done: true },
+  { name: 'client_contracts.zip', meta: 'exFAT · 48 MB', done: true },
+  { name: 'media_archive.raw', meta: 'Carving…', done: false },
+]
+
+const HERO_FACTS = [
+  { icon: FaClock, label: '24/7 incident response' },
+  { icon: FaShieldAlt, label: 'Chain-of-custody verified' },
+  { icon: FaLock, label: 'NDA protected' },
+]
+
+/* ─────────────────────────── SMALL PARTS ─────────────────────────── */
+
+function SectionHead({ eyebrow, title, sub }) {
+  return (
+    <div className="max-w-2xl mb-12">
+      <span className="inline-flex items-center gap-2 rounded-full bg-lime-soft px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">
+        {eyebrow}
+      </span>
+      <h2 className="mt-4 font-display text-3xl md:text-4xl font-extrabold tracking-tight text-ink">{title}</h2>
+      {sub && <p className="mt-3 text-muted leading-relaxed">{sub}</p>}
+    </div>
+  )
+}
 
 /* ─────────────────────────────── APP ─────────────────────────────── */
 
@@ -116,265 +143,463 @@ function App() {
     }
   }
 
-  return (
-    <div className="animated-gradient text-[#00ff88] font-mono overflow-x-clip relative min-h-screen">
+  const field =
+    'w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-ink placeholder:text-muted/60 outline-none transition focus:border-lime-deep focus:bg-white focus:ring-4 focus:ring-lime/25'
 
-      {/* BACKGROUND SCANLINE EFFECT */}
-      <div className="fixed inset-0 pointer-events-none opacity-20 z-0 bg-[repeating-linear-gradient(0deg,rgba(0,255,136,0.05)_0px,rgba(0,255,136,0.05)_1px,transparent_1px,transparent_2px)] animate-pulse"></div>
+  return (
+    <div className="min-h-screen bg-white font-sans text-ink">
 
       {/* HEADER */}
-      <header className="border-b border-green-500 sticky top-0 bg-black/60 backdrop-blur z-50">
-        <div className="max-w-6xl mx-auto flex justify-between items-center p-4">
-          <a className="flex items-center gap-2 text-xl font-bold" href="#home">
-            <FaShieldAlt /> ZeroLoss
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/5 bg-white/80 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <a href="#home" className="flex items-center gap-2.5 font-display text-lg font-extrabold">
+            <span className="grid h-8 w-8 place-items-center rounded-xl bg-lime text-ink">
+              <FaShieldAlt className="text-sm" />
+            </span>
+            ZeroLoss
           </a>
-          <ul className="hidden md:flex gap-6 text-sm">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-          <a href="#contact" className="border border-green-500 px-3 py-1 text-xs hover:bg-green-500 hover:text-black transition">
-            [ GET_CONSULTATION ]
+
+          <nav className="hidden items-center gap-8 text-sm font-medium text-muted md:flex">
+            <a href="#services" className="transition hover:text-ink">Services</a>
+            <a href="#pricing" className="transition hover:text-ink">Pricing</a>
+            <a href="#about" className="transition hover:text-ink">About</a>
+            <a href="#contact" className="transition hover:text-ink">Contact</a>
+          </nav>
+
+          <a
+            href="#contact"
+            className="hidden items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-lime-deep sm:inline-flex"
+          >
+            Get a consultation <FaArrowRight className="text-xs" />
           </a>
         </div>
       </header>
 
-      {/* HERO */}
-      <section id="home" className="max-w-6xl mx-auto px-6 py-24 border-b border-green-500 relative z-10">
-        <p className="text-blue-400 mb-4">&gt; INITIALIZING ZEROLOSS...</p>
-        <h1 className="text-3xl md:text-6xl font-bold mb-4 tracking-widest">
-          DIGITAL FORENSICS<span className="cursor-blink"></span>
-        </h1>
-        <p className="text-gray-400 mb-2">&gt; Recover what was lost. Investigate what happened.</p>
-        <p className="text-gray-500 text-sm mb-8 max-w-2xl">
-          &gt; Affordable digital forensics &amp; cybersecurity for startups and SMEs in Cambodia — file recovery,
-          corruption repair, malware analysis, awareness training and incident response.
-        </p>
+      <main>
+        {/* HERO */}
+        <section id="home" className="relative scroll-mt-24 overflow-hidden pt-32 pb-20">
+          <div className="pointer-events-none absolute -right-32 -top-40 h-[30rem] w-[30rem] rounded-full bg-lime/40 blur-3xl" />
+          <div className="pointer-events-none absolute -left-40 top-40 h-[26rem] w-[26rem] rounded-full bg-lime/20 blur-3xl" />
 
-        {/* TERMINAL WINDOW */}
-        <div className="border border-green-500 bg-black/50 max-w-2xl mb-8 text-sm">
-          <div className="border-b border-green-500 px-4 py-2 text-xs text-gray-400 flex items-center gap-2">
-            <FaTerminal /> zeroloss@cadt:~
-          </div>
-          <div className="p-4 space-y-1 text-gray-300">
-            <p><span className="text-blue-400">$</span> ./services --list</p>
-            <p>[OK] deleted-file-recovery &nbsp; [OK] file-corruption-repair</p>
-            <p>[OK] malware-analysis &nbsp; [OK] awareness-training</p>
-            <p>[OK] dfir &nbsp; [OK] evidence chain-of-custody verified</p>
-            <p className="text-[#00ff88]">$&gt; status: READY <span className="cursor-blink"></span></p>
-          </div>
-        </div>
+          <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-2">
+            <div className="animate-fadeUp">
+              <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-1.5 text-xs font-semibold text-muted shadow-card">
+                <span className="h-2 w-2 rounded-full bg-lime-deep" />
+                Digital forensics for startups &amp; SMEs in Cambodia
+              </span>
 
-        <div className="flex flex-wrap gap-4">
-          <a href="#contact" className="border border-green-500 px-4 py-2 hover:bg-green-500 hover:text-black transition">
-            REQUEST_CONSULTATION
-          </a>
-          <a href="#services" className="border border-green-500 px-4 py-2 hover:bg-green-500 hover:text-black transition">
-            VIEW_SERVICES
-          </a>
-        </div>
+              <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
+                Recover what was lost.
+                <br />
+                <span className="rounded-xl bg-lime px-2">Investigate</span> what happened.
+              </h1>
 
-        {/* STATS */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-green-500 border border-green-500 mt-12">
-          {STATS.map((s, i) => (
-            <div key={i} className="bg-[#0a0e27] p-5 text-center">
-              <div className="text-2xl font-bold">{s[0]}</div>
-              <div className="text-[10px] tracking-widest text-gray-400 mt-1">{s[1]}</div>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+                Affordable digital forensics &amp; cybersecurity for startups and SMEs in Cambodia —
+                file recovery, corruption repair, malware analysis, awareness training and incident response.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest"
+                >
+                  Request a consultation <FaArrowRight className="text-xs" />
+                </a>
+                <a
+                  href="#services"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream"
+                >
+                  Explore services
+                </a>
+              </div>
+
+              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+                {HERO_FACTS.map((f) => (
+                  <div key={f.label} className="flex items-center gap-2 text-sm text-muted">
+                    <span className="grid h-5 w-5 place-items-center rounded-full bg-lime-soft text-forest">
+                      <f.icon className="text-[10px]" />
+                    </span>
+                    {f.label}
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* SERVICES */}
-      <section id="services" className="max-w-6xl mx-auto px-6 py-20 border-b border-green-500 relative z-10">
-        <h2 className="text-3xl border-b border-green-500 mb-2 pb-2">$ services.sh</h2>
-        <p className="text-gray-400 mb-8 text-sm">&gt; five specialist service lines, each with documented forensic methodology.</p>
+            {/* Dashboard mock */}
+            <div className="relative mx-auto w-full max-w-md lg:mx-0">
+              <div className="rounded-4xl bg-forest p-3 shadow-soft">
+                <div className="rounded-3xl bg-white p-6">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted">Case #ZL-2481</div>
+                      <div className="font-display text-lg font-bold">Evidence Recovery</div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-soft px-3 py-1 text-xs font-semibold text-forest">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime-deep" />
+                      In progress
+                    </span>
+                  </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {SERVICES.map((s) => {
-            const Icon = s.icon
-            return (
-              <div key={s.num} className="border border-green-500 p-6 hover:bg-green-500 hover:text-black transition group">
-                <div className="flex items-center gap-3 mb-3">
-                  <Icon className="text-2xl" />
-                  <div>
-                    <div className="text-[10px] tracking-widest text-gray-500 group-hover:text-black/60">{s.num} // {s.tag}</div>
-                    <h3 className="font-bold text-lg">{s.title}</h3>
+                  <div className="mt-6">
+                    <div className="mb-2 flex justify-between text-xs text-muted">
+                      <span>Recovery progress</span>
+                      <span className="font-semibold text-ink">92%</span>
+                    </div>
+                    <div className="h-2.5 overflow-hidden rounded-full bg-cream">
+                      <div className="h-full w-[92%] rounded-full bg-lime" />
+                    </div>
+                  </div>
+
+                  <div className="mt-6 space-y-3">
+                    {RECOVERED.map((r) => (
+                      <div key={r.name} className="flex items-center gap-3 rounded-2xl bg-cream px-4 py-3">
+                        <span className="grid h-8 w-8 place-items-center rounded-xl bg-white text-forest shadow-card">
+                          <FaCheck className="text-xs" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-sm font-semibold text-ink">{r.name}</div>
+                          <div className="text-xs text-muted">{r.meta}</div>
+                        </div>
+                        <span className={`text-xs font-semibold ${r.done ? 'text-forest' : 'text-muted'}`}>
+                          {r.done ? 'Recovered' : 'Scanning'}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
-                <p className="text-sm mb-4 text-gray-300 group-hover:text-black/80">{s.desc}</p>
+              </div>
+
+              <div className="absolute -bottom-6 -left-6 w-40 rounded-2xl bg-lime p-4 shadow-soft">
+                <div className="font-display text-2xl font-extrabold text-ink">2,048</div>
+                <div className="text-xs font-medium text-forest">files restored</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* STATS */}
+        <section className="mx-auto max-w-6xl px-6 pb-8">
+          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+            {STATS.map((s) => (
+              <div key={s[1]} className="rounded-3xl border border-ink/5 bg-cream p-6 text-center">
+                <div className="font-display text-3xl font-extrabold text-ink md:text-4xl">{s[0]}</div>
+                <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{s[1]}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
+          <SectionHead
+            eyebrow="Services"
+            title="Five specialist service lines"
+            sub="Each delivered with documented, repeatable forensic methodology and a clear chain-of-custody."
+          />
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {SERVICES.map((s) => {
+              const Icon = s.icon
+              return (
+                <article
+                  key={s.num}
+                  className="group rounded-3xl border border-ink/5 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-lime text-lg text-ink transition group-hover:bg-ink group-hover:text-lime">
+                      <Icon />
+                    </span>
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted">
+                        {s.num} — {s.tag}
+                      </div>
+                      <h3 className="font-display text-xl font-bold text-ink">{s.title}</h3>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 text-sm leading-relaxed text-muted">{s.desc}</p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {s.caps.map((c) => (
+                      <span key={c} className="rounded-full bg-cream px-3 py-1 text-xs font-medium text-forest">
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* PRICING */}
+        <section id="pricing" className="scroll-mt-24 bg-cream py-20">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionHead
+              eyebrow="Pricing"
+              title="Affordable, pay-as-you-go rates"
+              sub="Transparent pricing designed for startups and SMEs — no retainers required."
+            />
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {PRICING.map((p) => {
+                const Icon = p.icon
+                return (
+                  <div key={p.title} className="flex flex-col rounded-3xl border border-ink/5 bg-white p-6 shadow-card">
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-lime-soft text-forest">
+                        <Icon />
+                      </span>
+                      <h3 className="font-display font-bold text-ink">{p.title}</h3>
+                    </div>
+
+                    <div className="mt-5 flex-1 space-y-3">
+                      {p.rows.map((r) => (
+                        <div
+                          key={r[0]}
+                          className="flex items-start justify-between gap-3 border-b border-ink/5 pb-3 text-sm last:border-0"
+                        >
+                          <span className="text-muted">{r[0]}</span>
+                          <span className="whitespace-nowrap font-semibold text-ink">{r[1]}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-5 rounded-xl bg-forest px-4 py-2.5 text-center text-xs font-semibold text-lime">
+                      {p.setup}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
+          <SectionHead
+            eyebrow="About"
+            title="One-stop digital forensics for Cambodia"
+            sub="Built for startups and technology-based SMEs that run on digital systems but may not have in-house cybersecurity expertise."
+          />
+
+          <div className="mb-14 grid items-start gap-10 lg:grid-cols-2">
+            <div className="space-y-4 leading-relaxed text-muted">
+              <p>
+                ZeroLoss is a digital forensic service built for startups and technology-based SMEs in
+                Cambodia that run on digital systems but may not have the budget or in-house expertise for
+                full-scale cybersecurity.
+              </p>
+              <p>
+                We provide file recovery (including corrupted and permanently deleted files), malware
+                analysis, cybersecurity awareness training, and Digital Forensics and Incident Response —
+                delivered with affordability, quality, efficiency, accountability and consistency.
+              </p>
+              <p>
+                Based in Phnom Penh, we help organizations prevent threats, reduce human error, preserve
+                digital evidence, and protect critical data.
+              </p>
+            </div>
+
+            <div className="rounded-3xl bg-forest p-8 text-white shadow-soft">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-lime">Mission</div>
+              <p className="mt-4 font-display text-2xl font-bold leading-snug">
+                "We leave <span className="text-lime">no evidence</span> behind — and neither should you."
+              </p>
+              <div className="mt-5 text-sm text-white/60">ZeroLoss Digital Forensics Division</div>
+            </div>
+          </div>
+
+          <h3 className="mb-5 font-display text-xl font-bold text-ink">Core values</h3>
+          <div className="mb-14 grid gap-4 md:grid-cols-3">
+            {VALUES.map((v) => (
+              <div
+                key={v[0]}
+                className="rounded-3xl border border-ink/5 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-soft"
+              >
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-lime text-forest">
+                    <FaCheck className="text-[10px]" />
+                  </span>
+                  <h4 className="font-display font-bold text-ink">{v[0]}</h4>
+                </div>
+                <p className="text-sm leading-relaxed text-muted">{v[1]}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="mb-5 font-display text-xl font-bold text-ink">Toolkit</h3>
+          <div className="grid gap-4 md:grid-cols-3">
+            {TOOLS.map((t, i) => (
+              <div key={t[0]} className="rounded-3xl border border-ink/5 bg-white p-6 shadow-card">
+                <h4 className="mb-4 flex items-center gap-2.5 font-display font-bold text-ink">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-lime-soft text-forest">
+                    {i === 0 ? <FaSearch /> : i === 1 ? <FaTools /> : <FaBug />}
+                  </span>
+                  {t[0]}
+                </h4>
                 <div className="flex flex-wrap gap-2">
-                  {s.caps.map((c) => (
-                    <span key={c} className="text-[11px] border border-green-500/60 group-hover:border-black/40 px-2 py-1">
-                      {c}
+                  {t[1].map((tool) => (
+                    <span key={tool} className="rounded-full bg-cream px-3 py-1 text-xs font-medium text-forest">
+                      {tool}
                     </span>
                   ))}
                 </div>
               </div>
-            )
-          })}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      {/* PRICING */}
-      <section id="pricing" className="max-w-6xl mx-auto px-6 py-20 border-b border-green-500 relative z-10">
-        <h2 className="text-3xl border-b border-green-500 mb-2 pb-2">$ pricing.txt</h2>
-        <p className="text-gray-400 mb-8 text-sm">&gt; affordable, pay-as-you-go rates designed for startups and SMEs.</p>
+        {/* CONTACT */}
+        <section id="contact" className="scroll-mt-24 bg-cream py-20">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionHead
+              eyebrow="Contact"
+              title="Start a confidential consultation"
+              sub="Tell us what happened. A consultant responds within 2 hours — protected under NDA."
+            />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {PRICING.map((p) => {
-            const Icon = p.icon
-            return (
-              <div key={p.title} className="border border-green-500 flex flex-col">
-                <div className="border-b border-green-500 px-4 py-3 flex items-center gap-2 font-bold">
-                  <Icon /> {p.title}
+            <div className="grid gap-10 lg:grid-cols-2">
+              <form onSubmit={handleSubmit} className="space-y-4 rounded-3xl border border-ink/5 bg-white p-7 shadow-card">
+                <input
+                  required
+                  className={field}
+                  placeholder="Your name *"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                />
+                <input
+                  required
+                  type="email"
+                  className={field}
+                  placeholder="Your email *"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                />
+                <select
+                  required
+                  className={`${field} text-ink`}
+                  value={form.service}
+                  onChange={(e) => setForm({ ...form, service: e.target.value })}
+                >
+                  <option value="">— Select a service —</option>
+                  <option>Deleted File Recovery</option>
+                  <option>File Corruption Repair</option>
+                  <option>Malware Analysis</option>
+                  <option>Awareness Training</option>
+                  <option>Digital Forensics &amp; Incident Response (DFIR)</option>
+                </select>
+                <textarea
+                  required
+                  rows="5"
+                  className={`${field} resize-none`}
+                  placeholder="Brief description of the situation... *"
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                ></textarea>
+
+                <button
+                  disabled={status === 'sending'}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-bold text-ink transition hover:bg-lime-deep disabled:opacity-50 sm:w-auto"
+                >
+                  {status === 'sending' ? 'Sending…' : 'Send request'}
+                  {status !== 'sending' && <FaArrowRight className="text-xs" />}
+                </button>
+
+                {status === 'sent' && (
+                  <p className="text-sm font-medium text-forest">
+                    Message received — a consultant will contact you within 2 hours.
+                  </p>
+                )}
+                {status === 'error' && (
+                  <p className="text-sm font-medium text-red-500">
+                    Could not reach the server. Please try again shortly.
+                  </p>
+                )}
+              </form>
+
+              <div className="space-y-4">
+                {[
+                  [FaEnvelope, 'contact@zeroloss.io'],
+                  [FaPhone, '+855 81 622 818'],
+                  [FaMapMarkerAlt, 'Phnom Penh, Cambodia'],
+                  [FaGlobe, '24/7 emergency line'],
+                ].map(([Icon, text]) => (
+                  <div key={text} className="flex items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-card">
+                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-lime-soft text-forest">
+                      <Icon />
+                    </span>
+                    <span className="font-medium text-ink">{text}</span>
+                  </div>
+                ))}
+
+                <div className="rounded-3xl bg-forest p-6 text-white shadow-soft">
+                  <div className="flex items-center gap-2 font-display font-bold">
+                    <FaLock className="text-lime" /> Active incident?
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                    If you are experiencing an active breach, ransomware attack, or data loss — call
+                    immediately. Time is critical.
+                  </p>
+                  <a
+                    href="#contact"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-lime-deep"
+                  >
+                    Call emergency line <FaArrowRight className="text-xs" />
+                  </a>
                 </div>
-                <div className="p-4 space-y-3 flex-1">
-                  {p.rows.map((r) => (
-                    <div key={r[0]} className="flex justify-between items-start gap-2 text-sm border-b border-green-500/30 pb-2 last:border-0">
-                      <span className="text-gray-300">{r[0]}</span>
-                      <span className="text-right whitespace-nowrap">{r[1]}</span>
-                    </div>
+
+                <div className="flex gap-3">
+                  {[FaGithub, FaLinkedin, FaDatabase, FaNetworkWired].map((Icon, i) => (
+                    <span
+                      key={i}
+                      className="grid h-11 w-11 cursor-pointer place-items-center rounded-2xl bg-white text-forest shadow-card transition hover:bg-lime hover:text-ink"
+                    >
+                      <Icon />
+                    </span>
                   ))}
                 </div>
-                <div className="px-4 py-2 text-[11px] text-black bg-green-500">{p.setup}</div>
-              </div>
-            )
-          })}
-        </div>
-      </section>
-
-      {/* ABOUT */}
-      <section id="about" className="max-w-6xl mx-auto px-6 py-20 border-b border-green-500 relative z-10">
-        <h2 className="text-3xl border-b border-green-500 mb-2 pb-2">$ about_zeroloss.sh</h2>
-        <p className="text-gray-400 mb-8 text-sm">&gt; one-stop digital forensics for Cambodia's startups and SMEs.</p>
-
-        <div className="grid md:grid-cols-2 gap-10 mb-12">
-          <div className="space-y-4">
-            <p><span className="text-blue-400">&gt; </span>ZeroLoss is a digital forensic service built for startups and technology-based SMEs in Cambodia that run on digital systems but may not have the budget or in-house expertise for full-scale cybersecurity.</p>
-            <p><span className="text-blue-400">&gt; </span>We provide file recovery (including corrupted and permanently deleted files), malware analysis, cybersecurity awareness training, and Digital Forensics and Incident Response — delivered with affordability, quality, efficiency, accountability and consistency.</p>
-            <p><span className="text-blue-400">&gt; </span>Based in Phnom Penh, we help organizations prevent threats, reduce human error, preserve digital evidence, and protect critical data.</p>
-          </div>
-          <div className="border border-green-500 p-6 self-start">
-            <div className="text-[10px] tracking-widest text-gray-500 mb-3">MISSION</div>
-            <p className="text-lg mb-4">"We leave <span className="text-blue-400">no evidence</span> behind — and neither should you."</p>
-            <div className="text-xs text-gray-400">// ZeroLoss Digital Forensics Division</div>
-          </div>
-        </div>
-
-        {/* VALUES */}
-        <h3 className="text-xl mb-4">&gt; core_values.dat</h3>
-        <div className="grid md:grid-cols-3 gap-4 mb-12">
-          {VALUES.map((v, i) => (
-            <div key={i} className="border border-green-500 p-4 hover:bg-green-500 hover:text-black transition">
-              <h4 className="font-bold">{v[0]}</h4>
-              <p className="text-sm text-gray-300">{v[1]}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* TOOLS */}
-        <h3 className="text-xl mb-4">&gt; toolkit.ls</h3>
-        <div className="grid md:grid-cols-3 gap-4">
-          {TOOLS.map((t, i) => (
-            <div key={i} className="border border-green-500 p-4">
-              <h4 className="font-bold mb-3 flex items-center gap-2">
-                {i === 0 ? <FaSearch /> : i === 1 ? <FaTools /> : <FaBug />} {t[0]}
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {t[1].map((tool) => (
-                  <span key={tool} className="text-[11px] border border-green-500/60 px-2 py-1">{tool}</span>
-                ))}
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* CONTACT */}
-      <section id="contact" className="max-w-6xl mx-auto px-6 py-20 border-b border-green-500 relative z-10">
-        <h2 className="text-3xl border-b border-green-500 mb-2 pb-2">$ connect()</h2>
-        <p className="text-gray-400 mb-8 text-sm">&gt; confidential consultation — response within 2 hours.</p>
-
-        <div className="grid md:grid-cols-2 gap-10">
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <div className="text-xs text-gray-500">// all fields marked required — protected under NDA</div>
-            <input
-              required
-              className="w-full p-3 bg-black border border-green-500 placeholder-gray-600 outline-none focus:bg-green-500/10"
-              placeholder="Your Name *"
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-            />
-            <input
-              required
-              type="email"
-              className="w-full p-3 bg-black border border-green-500 placeholder-gray-600 outline-none focus:bg-green-500/10"
-              placeholder="Your Email *"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-            />
-            <select
-              required
-              className="w-full p-3 bg-black border border-green-500 text-[#00ff88] outline-none focus:bg-green-500/10"
-              value={form.service}
-              onChange={(e) => setForm({ ...form, service: e.target.value })}
-            >
-              <option value="">— Select a service —</option>
-              <option>Deleted File Recovery</option>
-              <option>File Corruption Repair</option>
-              <option>Malware Analysis</option>
-              <option>Awareness Training</option>
-              <option>Digital Forensics &amp; Incident Response (DFIR)</option>
-            </select>
-            <textarea
-              required
-              className="w-full p-3 bg-black border border-green-500 placeholder-gray-600 outline-none focus:bg-green-500/10"
-              rows="5"
-              placeholder="Brief description of the situation... *"
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-            ></textarea>
-            <button
-              disabled={status === 'sending'}
-              className="border border-green-500 px-4 py-2 hover:bg-green-500 hover:text-black transition disabled:opacity-50"
-            >
-              {status === 'sending' ? 'TRANSMITTING...' : 'SEND_TRANSMISSION'}
-            </button>
-            {status === 'sent' && <p className="text-sm text-[#00ff88]">&gt; message received. a consultant will contact you within 2 hours.</p>}
-            {status === 'error' && <p className="text-sm text-red-400">&gt; error: could not reach server. is the backend running?</p>}
-          </form>
-
-          <div className="space-y-4">
-            <p className="flex items-center gap-3"><FaEnvelope /> contact@zeroloss.io</p>
-            <p className="flex items-center gap-3"><FaPhone /> +855 81 622 818</p>
-            <p className="flex items-center gap-3"><FaMapMarkerAlt /> Phnom Penh, Cambodia</p>
-            <p className="flex items-center gap-3"><FaGlobe /> 24/7 emergency line</p>
-
-            <div className="border border-green-500 p-4 mt-6">
-              <div className="flex items-center gap-2 text-sm mb-2"><FaLock /> ACTIVE INCIDENT?</div>
-              <p className="text-sm text-gray-300 mb-3">If you are experiencing an active breach, ransomware attack, or data loss — call immediately. Time is critical.</p>
-              <a href="#contact" className="inline-block border border-green-500 px-4 py-2 text-sm hover:bg-green-500 hover:text-black transition">
-                CALL EMERGENCY LINE
+        {/* CTA */}
+        <section className="mx-auto max-w-6xl px-6 py-20">
+          <div className="relative overflow-hidden rounded-4xl bg-forest px-8 py-14 text-center text-white shadow-soft md:px-16 md:py-20">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-lime/30 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-lime/15 blur-3xl" />
+            <div className="relative">
+              <h2 className="mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight md:text-5xl">
+                Ready to recover what was lost?
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-white/70">
+                Report your case and get a clear, evidence-based recovery plan from our team.
+              </p>
+              <a
+                href="#contact"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-7 py-3.5 text-sm font-bold text-ink transition hover:bg-lime-deep"
+              >
+                Request a consultation <FaArrowRight className="text-xs" />
               </a>
             </div>
-
-            <div className="flex gap-4 text-2xl mt-4">
-              <FaGithub className="hover:text-white cursor-pointer" />
-              <FaLinkedin className="hover:text-white cursor-pointer" />
-              <FaDatabase className="hover:text-white cursor-pointer" />
-              <FaNetworkWired className="hover:text-white cursor-pointer" />
-            </div>
-            <p className="text-xs text-gray-500 mt-6">&gt; B2B · Phnom Penh, Cambodia · serving startups &amp; SMEs</p>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       {/* FOOTER */}
-      <footer className="text-center p-6 border-t border-green-500 relative z-10">
-        <p className="text-sm">root@zeroloss ~ <span className="text-gray-400">zero loss, full recovery</span></p>
-        <p className="text-xs text-gray-500 mt-2">© 2026 ZeroLoss Digital Forensics. All rights reserved.</p>
+      <footer className="bg-forest text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 md:flex-row">
+          <div className="flex items-center gap-2.5 font-display font-bold">
+            <span className="grid h-8 w-8 place-items-center rounded-xl bg-lime text-ink">
+              <FaShieldAlt className="text-sm" />
+            </span>
+            ZeroLoss
+          </div>
+          <p className="text-sm text-lime">zero loss, full recovery</p>
+          <p className="text-xs text-white/50">© 2026 ZeroLoss Digital Forensics. All rights reserved.</p>
+        </div>
       </footer>
 
     </div>
