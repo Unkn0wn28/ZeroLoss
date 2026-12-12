@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import axios from 'axios'
 import {
   FaShieldAlt, FaFolderOpen, FaTools, FaBug, FaGraduationCap,
   FaEnvelope, FaPhone, FaMapMarkerAlt, FaGlobe,
   FaGithub, FaLinkedin, FaDatabase, FaNetworkWired, FaLock,
-  FaSearch, FaArrowRight, FaCheck, FaClock,
+  FaSearch, FaArrowRight, FaCheck, FaClock, FaBars, FaTimes,
 } from 'react-icons/fa'
 
 /* ─────────────────────────────── DATA ─────────────────────────────── */
@@ -111,6 +111,28 @@ const HERO_FACTS = [
   { icon: FaLock, label: 'NDA protected' },
 ]
 
+const NAV_LINKS = [
+  { label: 'Services', href: '#services' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+]
+
+const KEYWORDS = [
+  ...SERVICES.map((s) => s.title),
+  'Chain-of-Custody',
+  'MFT Analysis',
+  'IOC Extraction',
+  'PhotoRec',
+  'Autopsy',
+  'Volatility',
+  'Wireshark',
+  'FTK Imager',
+  'VirusTotal',
+  'Any.Run',
+  'Sysinternals',
+]
+
 /* ─────────────────────────── SMALL PARTS ─────────────────────────── */
 
 function SectionHead({ eyebrow, title, sub }) {
@@ -119,8 +141,45 @@ function SectionHead({ eyebrow, title, sub }) {
       <span className="inline-flex items-center gap-2 rounded-full bg-lime-soft px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">
         {eyebrow}
       </span>
-      <h2 className="mt-4 font-display text-3xl md:text-4xl font-extrabold tracking-tight text-ink">{title}</h2>
+      <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl md:text-4xl">{title}</h2>
       {sub && <p className="mt-3 text-muted leading-relaxed">{sub}</p>}
+    </div>
+  )
+}
+
+/* fade-up on scroll */
+function Reveal({ children, delay = 0, className = '' }) {
+  const ref = useRef(null)
+  const [shown, setShown] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShown(true)
+      return
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out ${
+        shown ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+      } ${className}`}
+    >
+      {children}
     </div>
   )
 }
@@ -130,6 +189,9 @@ function SectionHead({ eyebrow, title, sub }) {
 function App() {
   const [form, setForm] = useState({ name: '', email: '', service: '', message: '' })
   const [status, setStatus] = useState('idle')
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const closeMenu = () => setMenuOpen(false)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -147,12 +209,12 @@ function App() {
     'w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-ink placeholder:text-muted/60 outline-none transition focus:border-lime-deep focus:bg-white focus:ring-4 focus:ring-lime/25'
 
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen overflow-x-hidden bg-white font-sans text-ink">
 
       {/* HEADER */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/5 bg-white/80 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <a href="#home" className="flex items-center gap-2.5 font-display text-lg font-extrabold">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <a href="#home" onClick={closeMenu} className="flex items-center gap-2.5 font-display text-lg font-extrabold">
             <span className="grid h-8 w-8 place-items-center rounded-xl bg-lime text-ink">
               <FaShieldAlt className="text-sm" />
             </span>
@@ -160,41 +222,84 @@ function App() {
           </a>
 
           <nav className="hidden items-center gap-8 text-sm font-medium text-muted md:flex">
-            <a href="#services" className="transition hover:text-ink">Services</a>
-            <a href="#pricing" className="transition hover:text-ink">Pricing</a>
-            <a href="#about" className="transition hover:text-ink">About</a>
-            <a href="#contact" className="transition hover:text-ink">Contact</a>
+            {NAV_LINKS.map((l) => (
+              <a key={l.href} href={l.href} className="transition hover:text-ink">{l.label}</a>
+            ))}
           </nav>
 
           <a
             href="#contact"
-            className="hidden items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-lime-deep sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink shadow-[0_10px_24px_-10px_rgba(123,201,75,0.9)] transition hover:-translate-y-0.5 hover:bg-lime-deep md:inline-flex"
           >
             Get a consultation <FaArrowRight className="text-xs" />
           </a>
+
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className="grid h-10 w-10 place-items-center rounded-xl border border-ink/10 text-ink transition hover:bg-cream md:hidden"
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
         </div>
+
+        {menuOpen && (
+          <div className="border-t border-ink/5 bg-white md:hidden">
+            <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
+              {NAV_LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={closeMenu}
+                  className="rounded-xl px-3 py-3 text-sm font-medium text-muted transition hover:bg-cream hover:text-ink"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={closeMenu}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-ink transition hover:bg-lime-deep"
+              >
+                Get a consultation <FaArrowRight className="text-xs" />
+              </a>
+            </nav>
+          </div>
+        )}
       </header>
 
       <main>
         {/* HERO */}
-        <section id="home" className="relative scroll-mt-24 overflow-hidden pt-32 pb-20">
+        <section
+          id="home"
+          className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-lime-soft/70 via-white to-white pt-28 pb-20 sm:pt-32"
+        >
+          <div
+            className="pointer-events-none absolute inset-0 bg-grid"
+            style={{
+              maskImage: 'radial-gradient(ellipse 80% 55% at 50% 0%, black, transparent 75%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 80% 55% at 50% 0%, black, transparent 75%)',
+            }}
+          />
           <div className="pointer-events-none absolute -right-32 -top-40 h-[30rem] w-[30rem] rounded-full bg-lime/40 blur-3xl" />
           <div className="pointer-events-none absolute -left-40 top-40 h-[26rem] w-[26rem] rounded-full bg-lime/20 blur-3xl" />
 
-          <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-2">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div className="animate-fadeUp">
               <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-1.5 text-xs font-semibold text-muted shadow-card">
                 <span className="h-2 w-2 rounded-full bg-lime-deep" />
                 Digital forensics for startups &amp; SMEs in Cambodia
               </span>
 
-              <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
+              <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl md:text-6xl">
                 Recover what was lost.
                 <br />
                 <span className="rounded-xl bg-lime px-2">Investigate</span> what happened.
               </h1>
 
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 Affordable digital forensics &amp; cybersecurity for startups and SMEs in Cambodia —
                 file recovery, corruption repair, malware analysis, awareness training and incident response.
               </p>
@@ -202,7 +307,7 @@ function App() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_rgba(14,42,18,0.7)] transition hover:-translate-y-0.5 hover:bg-forest"
                 >
                   Request a consultation <FaArrowRight className="text-xs" />
                 </a>
@@ -229,7 +334,7 @@ function App() {
             {/* Dashboard mock */}
             <div className="relative mx-auto w-full max-w-md lg:mx-0">
               <div className="rounded-4xl bg-forest p-3 shadow-soft">
-                <div className="rounded-3xl bg-white p-6">
+                <div className="rounded-3xl bg-white p-5 sm:p-6">
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted">Case #ZL-2481</div>
@@ -270,7 +375,7 @@ function App() {
                 </div>
               </div>
 
-              <div className="absolute -bottom-6 -left-6 w-40 rounded-2xl bg-lime p-4 shadow-soft">
+              <div className="absolute -bottom-5 left-4 w-36 animate-floaty rounded-2xl bg-lime p-4 shadow-soft ring-4 ring-white sm:-left-6 sm:w-40">
                 <div className="font-display text-2xl font-extrabold text-ink">2,048</div>
                 <div className="text-xs font-medium text-forest">files restored</div>
               </div>
@@ -279,19 +384,40 @@ function App() {
         </section>
 
         {/* STATS */}
-        <section className="mx-auto max-w-6xl px-6 pb-8">
+        <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
           <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-            {STATS.map((s) => (
-              <div key={s[1]} className="rounded-3xl border border-ink/5 bg-cream p-6 text-center">
-                <div className="font-display text-3xl font-extrabold text-ink md:text-4xl">{s[0]}</div>
-                <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{s[1]}</div>
-              </div>
+            {STATS.map((s, i) => (
+              <Reveal key={s[1]} delay={i * 60} className="h-full">
+                <div className="flex h-full flex-col justify-center rounded-3xl border border-ink/5 bg-cream p-6 text-center transition hover:-translate-y-1 hover:shadow-card">
+                  <div className="font-display text-3xl font-extrabold text-ink md:text-4xl">{s[0]}</div>
+                  <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{s[1]}</div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </section>
 
+        {/* KEYWORD MARQUEE */}
+        <section aria-hidden="true" className="border-y border-ink/5 bg-white py-5">
+          <div className="relative overflow-hidden">
+            <div className="flex w-max animate-marquee gap-3">
+              {[...KEYWORDS, ...KEYWORDS].map((k, i) => (
+                <span
+                  key={i}
+                  className="flex items-center gap-2 whitespace-nowrap rounded-full border border-ink/5 bg-cream px-4 py-2 text-sm font-medium text-forest"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-lime-deep" />
+                  {k}
+                </span>
+              ))}
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent" />
+          </div>
+        </section>
+
         {/* SERVICES */}
-        <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
+        <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 md:py-20">
           <SectionHead
             eyebrow="Services"
             title="Five specialist service lines"
@@ -299,43 +425,42 @@ function App() {
           />
 
           <div className="grid gap-6 md:grid-cols-2">
-            {SERVICES.map((s) => {
+            {SERVICES.map((s, i) => {
               const Icon = s.icon
               return (
-                <article
-                  key={s.num}
-                  className="group rounded-3xl border border-ink/5 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-lime text-lg text-ink transition group-hover:bg-ink group-hover:text-lime">
-                      <Icon />
-                    </span>
-                    <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted">
-                        {s.num} — {s.tag}
-                      </div>
-                      <h3 className="font-display text-xl font-bold text-ink">{s.title}</h3>
-                    </div>
-                  </div>
-
-                  <p className="mt-4 text-sm leading-relaxed text-muted">{s.desc}</p>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {s.caps.map((c) => (
-                      <span key={c} className="rounded-full bg-cream px-3 py-1 text-xs font-medium text-forest">
-                        {c}
+                <Reveal key={s.num} delay={i * 70} className="h-full">
+                  <article className="group flex h-full flex-col rounded-3xl border border-ink/5 bg-white p-6 shadow-card outline outline-1 outline-transparent transition duration-300 hover:-translate-y-1 hover:border-lime-deep/40 hover:outline-lime/40 hover:shadow-soft sm:p-7">
+                    <div className="flex items-center gap-4">
+                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-lime to-lime-deep text-lg text-ink transition group-hover:from-ink group-hover:to-forest group-hover:text-lime">
+                        <Icon />
                       </span>
-                    ))}
-                  </div>
-                </article>
+                      <div>
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted">
+                          {s.num} — {s.tag}
+                        </div>
+                        <h3 className="font-display text-xl font-bold text-ink">{s.title}</h3>
+                      </div>
+                    </div>
+
+                    <p className="mt-4 text-sm leading-relaxed text-muted">{s.desc}</p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {s.caps.map((c) => (
+                        <span key={c} className="rounded-full bg-cream px-3 py-1 text-xs font-medium text-forest">
+                          {c}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                </Reveal>
               )
             })}
           </div>
         </section>
 
         {/* PRICING */}
-        <section id="pricing" className="scroll-mt-24 bg-cream py-20">
-          <div className="mx-auto max-w-6xl px-6">
+        <section id="pricing" className="scroll-mt-24 bg-cream py-16 md:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionHead
               eyebrow="Pricing"
               title="Affordable, pay-as-you-go rates"
@@ -343,33 +468,35 @@ function App() {
             />
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {PRICING.map((p) => {
+              {PRICING.map((p, i) => {
                 const Icon = p.icon
                 return (
-                  <div key={p.title} className="flex flex-col rounded-3xl border border-ink/5 bg-white p-6 shadow-card">
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-lime-soft text-forest">
-                        <Icon />
-                      </span>
-                      <h3 className="font-display font-bold text-ink">{p.title}</h3>
-                    </div>
+                  <Reveal key={p.title} delay={i * 70} className="h-full">
+                    <div className="flex h-full flex-col rounded-3xl border border-ink/5 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-lime-deep/40 hover:shadow-soft">
+                      <div className="flex items-center gap-3">
+                        <span className="grid h-10 w-10 place-items-center rounded-xl bg-lime-soft text-forest">
+                          <Icon />
+                        </span>
+                        <h3 className="font-display font-bold text-ink">{p.title}</h3>
+                      </div>
 
-                    <div className="mt-5 flex-1 space-y-3">
-                      {p.rows.map((r) => (
-                        <div
-                          key={r[0]}
-                          className="flex items-start justify-between gap-3 border-b border-ink/5 pb-3 text-sm last:border-0"
-                        >
-                          <span className="text-muted">{r[0]}</span>
-                          <span className="whitespace-nowrap font-semibold text-ink">{r[1]}</span>
-                        </div>
-                      ))}
-                    </div>
+                      <div className="mt-5 flex-1 space-y-3">
+                        {p.rows.map((r) => (
+                          <div
+                            key={r[0]}
+                            className="flex items-start justify-between gap-3 border-b border-ink/5 pb-3 text-sm last:border-0"
+                          >
+                            <span className="text-muted">{r[0]}</span>
+                            <span className="whitespace-nowrap font-semibold text-ink">{r[1]}</span>
+                          </div>
+                        ))}
+                      </div>
 
-                    <div className="mt-5 rounded-xl bg-forest px-4 py-2.5 text-center text-xs font-semibold text-lime">
-                      {p.setup}
+                      <div className="mt-5 rounded-xl bg-forest px-4 py-2.5 text-center text-xs font-semibold text-lime">
+                        {p.setup}
+                      </div>
                     </div>
-                  </div>
+                  </Reveal>
                 )
               })}
             </div>
@@ -377,7 +504,7 @@ function App() {
         </section>
 
         {/* ABOUT */}
-        <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
+        <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 md:py-20">
           <SectionHead
             eyebrow="About"
             title="One-stop digital forensics for Cambodia"
@@ -385,7 +512,7 @@ function App() {
           />
 
           <div className="mb-14 grid items-start gap-10 lg:grid-cols-2">
-            <div className="space-y-4 leading-relaxed text-muted">
+            <Reveal className="space-y-4 leading-relaxed text-muted">
               <p>
                 ZeroLoss is a digital forensic service built for startups and technology-based SMEs in
                 Cambodia that run on digital systems but may not have the budget or in-house expertise for
@@ -400,60 +527,64 @@ function App() {
                 Based in Phnom Penh, we help organizations prevent threats, reduce human error, preserve
                 digital evidence, and protect critical data.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="rounded-3xl bg-forest p-8 text-white shadow-soft">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-lime">Mission</div>
-              <p className="mt-4 font-display text-2xl font-bold leading-snug">
-                "We leave <span className="text-lime">no evidence</span> behind — and neither should you."
-              </p>
-              <div className="mt-5 text-sm text-white/60">ZeroLoss Digital Forensics Division</div>
-            </div>
+            <Reveal delay={120} className="relative overflow-hidden rounded-3xl bg-forest p-8 text-white shadow-soft">
+              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lime/20 blur-3xl" />
+              <div className="relative">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-lime">Mission</div>
+                <p className="mt-4 font-display text-2xl font-bold leading-snug">
+                  "We leave <span className="text-lime">no evidence</span> behind — and neither should you."
+                </p>
+                <div className="mt-5 text-sm text-white/60">ZeroLoss Digital Forensics Division</div>
+              </div>
+            </Reveal>
           </div>
 
           <h3 className="mb-5 font-display text-xl font-bold text-ink">Core values</h3>
           <div className="mb-14 grid gap-4 md:grid-cols-3">
-            {VALUES.map((v) => (
-              <div
-                key={v[0]}
-                className="rounded-3xl border border-ink/5 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-soft"
-              >
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-lime text-forest">
-                    <FaCheck className="text-[10px]" />
-                  </span>
-                  <h4 className="font-display font-bold text-ink">{v[0]}</h4>
+            {VALUES.map((v, i) => (
+              <Reveal key={v[0]} delay={i * 50} className="h-full">
+                <div className="h-full rounded-3xl border border-ink/5 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-soft">
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="grid h-6 w-6 place-items-center rounded-full bg-lime text-forest">
+                      <FaCheck className="text-[10px]" />
+                    </span>
+                    <h4 className="font-display font-bold text-ink">{v[0]}</h4>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted">{v[1]}</p>
                 </div>
-                <p className="text-sm leading-relaxed text-muted">{v[1]}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
 
           <h3 className="mb-5 font-display text-xl font-bold text-ink">Toolkit</h3>
           <div className="grid gap-4 md:grid-cols-3">
             {TOOLS.map((t, i) => (
-              <div key={t[0]} className="rounded-3xl border border-ink/5 bg-white p-6 shadow-card">
-                <h4 className="mb-4 flex items-center gap-2.5 font-display font-bold text-ink">
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-lime-soft text-forest">
-                    {i === 0 ? <FaSearch /> : i === 1 ? <FaTools /> : <FaBug />}
-                  </span>
-                  {t[0]}
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {t[1].map((tool) => (
-                    <span key={tool} className="rounded-full bg-cream px-3 py-1 text-xs font-medium text-forest">
-                      {tool}
+              <Reveal key={t[0]} delay={i * 70} className="h-full">
+                <div className="h-full rounded-3xl border border-ink/5 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:shadow-soft">
+                  <h4 className="mb-4 flex items-center gap-2.5 font-display font-bold text-ink">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-lime to-lime-deep text-forest">
+                      {i === 0 ? <FaSearch /> : i === 1 ? <FaTools /> : <FaBug />}
                     </span>
-                  ))}
+                    {t[0]}
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {t[1].map((tool) => (
+                      <span key={tool} className="rounded-full bg-cream px-3 py-1 text-xs font-medium text-forest">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </section>
 
         {/* CONTACT */}
-        <section id="contact" className="scroll-mt-24 bg-cream py-20">
-          <div className="mx-auto max-w-6xl px-6">
+        <section id="contact" className="scroll-mt-24 bg-cream py-16 md:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionHead
               eyebrow="Contact"
               title="Start a confidential consultation"
@@ -461,7 +592,8 @@ function App() {
             />
 
             <div className="grid gap-10 lg:grid-cols-2">
-              <form onSubmit={handleSubmit} className="space-y-4 rounded-3xl border border-ink/5 bg-white p-7 shadow-card">
+              <Reveal>
+              <form onSubmit={handleSubmit} className="space-y-4 rounded-3xl border border-ink/5 bg-white p-6 shadow-card sm:p-7">
                 <input
                   required
                   className={field}
@@ -501,7 +633,7 @@ function App() {
 
                 <button
                   disabled={status === 'sending'}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-bold text-ink transition hover:bg-lime-deep disabled:opacity-50 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-bold text-ink shadow-[0_12px_28px_-12px_rgba(123,201,75,0.9)] transition hover:-translate-y-0.5 hover:bg-lime-deep disabled:opacity-50 sm:w-auto"
                 >
                   {status === 'sending' ? 'Sending…' : 'Send request'}
                   {status !== 'sending' && <FaArrowRight className="text-xs" />}
@@ -518,8 +650,9 @@ function App() {
                   </p>
                 )}
               </form>
+              </Reveal>
 
-              <div className="space-y-4">
+              <Reveal delay={120} className="space-y-4">
                 {[
                   [FaEnvelope, 'contact@zeroloss.io'],
                   [FaPhone, '+855 81 622 818'],
@@ -544,7 +677,7 @@ function App() {
                   </p>
                   <a
                     href="#contact"
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-lime-deep"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink shadow-[0_10px_24px_-10px_rgba(159,232,112,0.9)] transition hover:-translate-y-0.5 hover:bg-lime-deep"
                   >
                     Call emergency line <FaArrowRight className="text-xs" />
                   </a>
@@ -560,18 +693,18 @@ function App() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
         {/* CTA */}
-        <section className="mx-auto max-w-6xl px-6 py-20">
-          <div className="relative overflow-hidden rounded-4xl bg-forest px-8 py-14 text-center text-white shadow-soft md:px-16 md:py-20">
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <Reveal className="relative overflow-hidden rounded-4xl bg-forest px-6 py-12 text-center text-white shadow-soft sm:px-8 sm:py-14 md:px-16 md:py-20">
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-lime/30 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-lime/15 blur-3xl" />
             <div className="relative">
-              <h2 className="mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight md:text-5xl">
+              <h2 className="mx-auto max-w-2xl font-display text-2xl font-extrabold tracking-tight sm:text-3xl md:text-5xl">
                 Ready to recover what was lost?
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-white/70">
@@ -579,18 +712,18 @@ function App() {
               </p>
               <a
                 href="#contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-7 py-3.5 text-sm font-bold text-ink transition hover:bg-lime-deep"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-7 py-3.5 text-sm font-bold text-ink shadow-[0_14px_30px_-12px_rgba(159,232,112,0.9)] transition hover:-translate-y-0.5 hover:bg-lime-deep"
               >
                 Request a consultation <FaArrowRight className="text-xs" />
               </a>
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 
       {/* FOOTER */}
       <footer className="bg-forest text-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 md:flex-row">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 text-center sm:px-6 md:flex-row md:text-left">
           <div className="flex items-center gap-2.5 font-display font-bold">
             <span className="grid h-8 w-8 place-items-center rounded-xl bg-lime text-ink">
               <FaShieldAlt className="text-sm" />
