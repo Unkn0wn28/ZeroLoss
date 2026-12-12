@@ -306,10 +306,10 @@ function App() {
                 Digital forensics for startups &amp; SMEs in Cambodia
               </span>
 
-              <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl md:text-6xl">
+              <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl md:text-6xl">
                 Recover what was lost.
                 <br />
-                <span className="rounded-xl bg-lime px-2">Investigate</span> what happened.
+                Investigate what happened.
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
